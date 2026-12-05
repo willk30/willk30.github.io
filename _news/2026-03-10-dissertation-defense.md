@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-Successfully defended my dissertation, <em>A Multi-Level Prioritized Packing Framework for Spatial Optimization</em>, at NC State.
+Defended my dissertation, <em>A Multi-Level Prioritized Packing Framework for Spatial Optimization</em>, at NC State.

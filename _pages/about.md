@@ -10,11 +10,11 @@ profile:
 news: true
 ---
 
-# From the Army to NPS
+# Will Kirschenman
 
-I am an Assistant Professor in the [Operations Research Department](https://nps.edu/web/or) at the Naval Postgraduate School in Monterey. I teach computational methods, advise master's students, and serve as Program Officer for the Data Science and AI certificates, after earning my Ph.D. at NC State in 2026 and spending 15 years as an Army engineer and operations research analyst.
+I am an Assistant Professor in the [Operations Research Department](https://nps.edu/web/or) at the Naval Postgraduate School in Monterey, California. I teach computational methods, advise master's students, and run the Data Science and AI certificates. I finished my Ph.D. at NC State in 2026 after 15 years in the Army as an engineer officer and operations research analyst.
 
-My research spans prioritized packing and combat load planning, GPU-accelerated optimization on NPS clusters, and weight-space analysis for open-weight language models. I also write [Will's AI Field Notes](https://willk30.substack.com), covering how models and coding agents hold up in everyday work.
+My research covers prioritized packing and combat load planning, GPU-accelerated solvers on NPS clusters, and weight-space analysis for open-weight models. I also write [Will's AI Field Notes](https://willk30.substack.com) on Substack.
 
 ## Selected work
 
@@ -36,21 +36,9 @@ My research spans prioritized packing and combat load planning, GPU-accelerated 
       <a href="https://doi.org/10.5061/dryad.8pk0p2p1z">Data and code</a>
     </div>
   </li>
-
-  {% assign latest_essay = site.data.writing.essays.first %}
-  {% if latest_essay %}
-  <li class="work-item" data-external-feed="true">
-    <div class="work-title"><a href="{{ latest_essay.url | escape }}">{{ latest_essay.title | escape }}</a></div>
-    {% if latest_essay.subtitle %}<div class="work-subtitle">{{ latest_essay.subtitle | escape }}</div>{% endif %}
-    <div class="inline-links work-meta">
-      <span>Field essay, {{ latest_essay.date | date: "%b %-d, %Y" }}</span>
-      <a href="{{ '/writing/' | relative_url }}">All writing</a>
-    </div>
-  </li>
-  {% endif %}
 </ul>
 
-## My path
+## Background
 
 <dl class="path-list">
   <dt>2026 to present</dt>

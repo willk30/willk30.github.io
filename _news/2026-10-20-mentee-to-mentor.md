@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-NC State OR published <a href="https://or.ncsu.edu/2026/10/20/from-mentee-to-mentor/">From Mentee to Mentor</a>, a feature on the Seth Bonder Scholarship and the mentorship that shaped the dissertation work.
+NC State OR profiled the Seth Bonder Scholarship and my dissertation mentoring in <a href="https://or.ncsu.edu/2026/10/20/from-mentee-to-mentor/">From Mentee to Mentor</a>.

@@ -84,14 +84,11 @@
 - title: Academic Service
   type: time_table
   contents:
-    - title: Working Group Co-Chair, Advances in OR Data Science and Technology
-      institution: 64th Army Operations Research Symposium, Aberdeen Proving Ground, MD
-      year: 2026
     - title: Panelist, Navigating a Ph.D.
       institution: College of Engineering Smooth Sailing Series, North Carolina State University
       year: 2025
       description:
-        - Nominated by the department to serve on a university-wide panel advising new engineering Ph.D. students across every iteration of the series.
+        - Department-nominated panelist advising new engineering Ph.D. students.
 
 - title: Professional Experience
   type: time_table

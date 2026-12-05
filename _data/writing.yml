@@ -62,16 +62,15 @@ media:
   - title: From Mentee to Mentor
     date: 2026-10-20
     description: >-
-      NC State Operations Research feature on the Seth Bonder Scholarship, the mentorship that shaped the dissertation,
-      and paying that support forward at NPS.
+      NC State Operations Research feature on the Seth Bonder Scholarship and dissertation mentoring.
     links:
       - name: Read at NC State OR
         url: https://or.ncsu.edu/2026/10/20/from-mentee-to-mentor/
   - title: "Cracking the Packing Code"
     date: 2026-08-20
     description: >-
-      Coverage of the Omega and Naval Research Logistics papers on priority-aware packing, covering item priority, location,
-      and weight distribution for combat loading and related logistics.
+      Coverage of the Omega and Naval Research Logistics papers on item priority, deck location, and weight balance
+      in load planning.
     links:
       - name: NC State News
         url: https://news.ncsu.edu/2026/08/cracking-the-packing-code-new-models-incorporate-item-priority-location-and-weight-distribution/
@@ -86,8 +85,8 @@ media:
   - title: "Grad Student Profile: Will Kirschenman"
     date: 2026-05-07
     description: >-
-      NC State Graduate School / College of Engineering profile on the path from West Point and FA49 work into the
-      packing dissertation and the move to the Naval Postgraduate School faculty.
+      NC State College of Engineering profile on my dissertation in combat packing and move to the Naval
+      Postgraduate School faculty.
     links:
       - name: College of Engineering
         url: https://engr.ncsu.edu/news/2026/05/07/grad-student-profile-will-kirschenman/
@@ -98,8 +97,7 @@ media:
   - title: "Understanding AI: From Chatbots to Agentic Intelligence"
     date: 2026-04-29
     description: >-
-      Invited guest interview on agentic AI for the Engineering Pack Pod, the graduate professional development podcast of the
-      NC State College of Engineering.
+      Guest episode on agentic AI for the Engineering Pack Pod, NC State College of Engineering's graduate podcast.
     links:
       - name: Listen on Spotify
         url: https://open.spotify.com/show/3lTIn37UWFNgCzLOB68Wcn

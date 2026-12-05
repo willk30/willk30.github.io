@@ -9,7 +9,7 @@ nav_order: 4
 
 ## Field essays
 
-I write [Will's AI Field Notes](https://willk30.substack.com) about using AI models, coding agents, and local tooling for real daily work. This list syncs from Substack automatically.
+I write [Will's AI Field Notes](https://willk30.substack.com) about using AI models, coding agents, and local tooling in daily work. This list syncs from Substack automatically.
 
 <ul class="entry-list" data-external-feed="true">
 {% for e in site.data.writing.essays %}

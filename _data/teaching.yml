@@ -4,10 +4,9 @@ nps:
     role: Instructor
     terms: Fall 2026 (two resident sections); Winter, Summer 2027
     description: >-
-      Third course in the computational methods sequence. Students acquire, store, clean, and merge data beyond laptop scale
-      using the shell, regular expressions, SQL, Git, containers, high-performance computing, parallel and GPU workflows,
-      web and geospatial data, unstructured text, and language model APIs with independent verification. A project replaces
-      the final exam.
+      Third course in the computational methods sequence. Students pull, store, clean, and merge large datasets with
+      shell tools, regex, SQL, Git, containers, HPC and GPU clusters, web and geospatial data, and language model APIs.
+      A final project replaces the exam.
     links:
       - name: Beyond the Stochastic Parrot (interactive guide)
         url: /materials/beyond-stochastic-parrots.html
@@ -16,15 +15,15 @@ nps:
     role: Co-instructor
     terms: Summer 2026 (5.5-week boot camp)
     description: >-
-      Fast-paced applied Python for incoming master's students without prior programming experience, covering pandas data
-      wrangling, AI-assisted coding workflows, introductory prediction, and automated reporting ending in a data-to-brief capstone.
+      Applied Python for incoming master's students without prior coding experience, covering pandas data cleanup,
+      AI-assisted coding, introductory prediction, and automated reporting ending in a data-to-brief capstone.
   - code: OA3801
     title: Computational Methods for Operations Research II
     role: Guest lecturer
     terms: Summer 2026
     description: >-
-      Object-oriented Python, NumPy and pandas, data acquisition, and interactive dashboards, with guest sessions on
-      agentic AI workflows for analysts and on cloud and high-performance computing.
+      Object-oriented Python, NumPy, pandas, data acquisition, and dashboards, plus guest lectures on coding agents
+      and campus HPC clusters.
     links:
       - name: Agentic AI primer (slides)
         url: /materials/agentic-ai-primer.html
@@ -33,7 +32,8 @@ nps:
     role: Co-instructor
     terms: Spring 2027
     description: >-
-      Capstone case studies course where student teams apply operations research methods to defense planning and logistics problems.
+      Capstone case studies course where student teams apply operations research methods to defense planning and
+      logistics problems.
 
 ncsu:
   - code: ISE/OR Ph.D. Bootcamp
@@ -41,8 +41,7 @@ ncsu:
     role: Invited instructor
     terms: August 2025
     description: >-
-      Designed and taught a one-day Introduction to Python module for incoming Ph.D. students in the Department of
-      Industrial and Systems Engineering.
+      One-day Python workshop for incoming Industrial and Systems Engineering Ph.D. students.
     links:
       - name: Course materials
         url: https://github.com/willk30/python-bootcamp-student
@@ -51,4 +50,4 @@ ncsu:
     role: Panelist
     terms: 2025
     description: >-
-      Department-nominated panelist on a university-wide series advising new engineering Ph.D. students across every offering.
+      Department-nominated panelist advising new engineering Ph.D. students.

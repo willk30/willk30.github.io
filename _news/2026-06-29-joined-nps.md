@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-Started as Assistant Professor in the Operations Research Department at the Naval Postgraduate School in Monterey, CA.
+Started as an Assistant Professor in Operations Research at the Naval Postgraduate School.

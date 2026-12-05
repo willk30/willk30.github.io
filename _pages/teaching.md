@@ -7,7 +7,7 @@ nav: true
 nav_order: 3
 ---
 
-At NPS I teach in the Operations Research Department's computational methods sequence. Students learn how to pull messy data, structure and store it, automate repetitive analysis, and run serious workloads on remote HPC and GPU systems. We also use AI coding assistants alongside explicit verification habits so students catch fabricated code or bad assumptions before trusting an output.
+I teach in the computational methods sequence in the Operations Research Department at NPS. Students learn how to pull messy data, structure and store it, automate analysis, and run heavier jobs on remote HPC and GPU systems. We also use coding agents alongside verification habits so students catch bad code and flawed assumptions early.
 
 ## Naval Postgraduate School
 
@@ -45,7 +45,7 @@ At NPS I teach in the Operations Research Department's computational methods seq
 
 ## Thesis advising
 
-I am currently advising or serving as second reader for these NPS master's theses:
+Current NPS master's thesis students:
 
 <ul class="advising-list">
 {% for adv in site.data.advising %}
@@ -61,4 +61,4 @@ I am currently advising or serving as second reader for these NPS master's these
 
 ## For prospective NPS students
 
-If you are an NPS student looking for a thesis topic in optimization, computational methods, defense logistics, or applied AI workflows, email me with a short note on what interests you and the courses you have completed so far.
+If you are looking for a thesis topic in optimization, computational methods, defense logistics, or applied AI workflows, email me with what interests you and the courses you have taken so far.
