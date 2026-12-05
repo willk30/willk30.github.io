@@ -20,7 +20,6 @@ My dissertation at NC State built three linked models and solution methods acros
   </p>
   <p class="inline-links">
     <a href="https://doi.org/10.1002/nav.70087">Naval Research Logistics, 2026</a>
-    <a href="https://doi.org/10.31224/4647">Preprint</a>
     <a href="https://doi.org/10.5061/dryad.8pk0p2p1z">Data and code</a>
   </p>
 </section>
@@ -32,7 +31,6 @@ My dissertation at NC State built three linked models and solution methods acros
   </p>
   <p class="inline-links">
     <a href="https://doi.org/10.1016/j.omega.2026.103638">Omega, 2026</a>
-    <a href="https://doi.org/10.31224/6041">Preprint</a>
     <a href="https://doi.org/10.5061/dryad.vt4b8gv5z">Data and code</a>
     <a href="https://news.ncsu.edu/2026/08/cracking-the-packing-code-new-models-incorporate-item-priority-location-and-weight-distribution/">NC State News</a>
     <a href="https://www.eurekalert.org/news-releases/1141737">EurekAlert!</a>

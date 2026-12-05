@@ -22,8 +22,7 @@ My research covers prioritized packing and combat load planning, GPU-accelerated
   <li class="work-item">
     <div class="work-title"><a href="https://doi.org/10.1016/j.omega.2026.103638">Enhancing Military Load Planning: A Prioritized 2-D Orthogonal Packing Approach</a></div>
     <div class="inline-links work-meta">
-      <span>Omega, 2026</span>
-      <a href="https://doi.org/10.31224/6041">Preprint</a>
+      <span>Omega, 145, 103638 (2026)</span>
       <a href="https://doi.org/10.5061/dryad.vt4b8gv5z">Data and code</a>
     </div>
   </li>
@@ -31,8 +30,7 @@ My research covers prioritized packing and combat load planning, GPU-accelerated
   <li class="work-item">
     <div class="work-title"><a href="https://doi.org/10.1002/nav.70087">The 2-D Orthogonal Packing Problem with Multiple Levels of Prioritization: A Spatial Optimization Perspective</a></div>
     <div class="inline-links work-meta">
-      <span>Naval Research Logistics, 2026</span>
-      <a href="https://doi.org/10.31224/4647">Preprint</a>
+      <span>Naval Research Logistics, 73(8), 1279-1300 (2026)</span>
       <a href="https://doi.org/10.5061/dryad.8pk0p2p1z">Data and code</a>
     </div>
   </li>
@@ -51,5 +49,8 @@ My research covers prioritized packing and combat load planning, GPU-accelerated
   <dd><strong>Combat Operations Analyst</strong>, Army Futures Command TRAC, White Sands Missile Range</dd>
 
   <dt>2010 to 2020</dt>
-  <dd><strong>U.S. Army Engineer Officer</strong>, company command, brigade planning, and West Point B.S.</dd>
+  <dd><strong>U.S. Army Engineer Officer</strong>, company command and brigade planning</dd>
+
+  <dt>2010</dt>
+  <dd><strong>B.S. in Mechanical Engineering</strong>, United States Military Academy at West Point</dd>
 </dl>

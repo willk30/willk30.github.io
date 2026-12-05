@@ -621,6 +621,10 @@ html[data-theme-setting="system"] .theme-icon-system {
   margin-top: 0;
 }
 
+.prose > h3 {
+  margin: 1.5rem 0 0.5rem;
+}
+
 .prose p {
   margin: 0 0 1rem;
   max-width: 62ch;

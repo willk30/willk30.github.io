@@ -2,50 +2,17 @@
 layout: page
 title: Writing
 permalink: /writing/
-description: Field essays on AI tools, weekly dispatches, practitioner articles, and press coverage.
+description: Practitioner articles, press coverage, and Substack notes.
 nav: true
 nav_order: 4
 ---
 
-## Field essays
+## Articles for practitioners
 
-I write [Will's AI Field Notes](https://willk30.substack.com) about using AI models, coding agents, and local tooling in daily work. This list syncs from Substack automatically.
+Two articles in *Army Sustainment* explain the load-planning models for military logistics planners. Full citations live on the [publications](/publications/) page.
 
-<ul class="entry-list" data-external-feed="true">
-{% for e in site.data.writing.essays %}
-  <li>
-    <a class="entry-row" href="{{ e.url | escape }}">
-      <time class="entry-date" datetime="{{ e.date | escape }}">{{ e.date | date: "%b %-d, %Y" }}</time>
-      <span class="entry-content">
-        <span class="entry-title">{{ e.title | escape }}</span>
-        {% if e.subtitle %}<span class="entry-subtitle">{{ e.subtitle | escape }}</span>{% endif %}
-      </span>
-    </a>
-  </li>
-{% endfor %}
-</ul>
-
-<p class="inline-links feed-links">
-  <a href="https://willk30.substack.com/s/field-essays">All field essays on Substack</a>
-  <a href="https://willk30.substack.com/s/field-dispatches">Field dispatches archive</a>
-</p>
-
-## Recent field dispatches
-
-Weekly roundups from the same Substack. The full archive lives on [Substack](https://willk30.substack.com/s/field-dispatches).
-
-<ul class="entry-list" data-external-feed="true">
-{% for e in site.data.writing.dispatches %}
-  <li>
-    <a class="entry-row" href="{{ e.url | escape }}">
-      <time class="entry-date" datetime="{{ e.date | escape }}">{{ e.date | date: "%b %-d, %Y" }}</time>
-      <span class="entry-content">
-        <span class="entry-title">{{ e.title | escape }}</span>
-      </span>
-    </a>
-  </li>
-{% endfor %}
-</ul>
+- [Automating Combat Loading to Strengthen LSCO Readiness](https://www.army.mil/article/293624/automating_combat_loading_to_strengthen_lsco_readiness) (2026)
+- [Automated Vessel Selection and Combat Load Planning](https://www.army.mil/article/280367/automated_vessel_selection_and_combat_load_planning) (2024)
 
 ## Press and coverage
 {: #press-and-coverage}
@@ -67,12 +34,39 @@ Weekly roundups from the same Substack. The full archive lives on [Substack](htt
 {% endfor %}
 </ul>
 
-## Articles for practitioners
+## Substack
 
-Two articles in *Army Sustainment* explain the load-planning models for military logistics planners. Full citations live on the [publications](/publications/) page.
+I also write [Will's AI Field Notes](https://willk30.substack.com) on Substack about AI models, coding agents, and local tooling.
 
-- [Automating Combat Loading to Strengthen LSCO Readiness](https://www.army.mil/article/293624/automating_combat_loading_to_strengthen_lsco_readiness) (2026)
-- [Automated Vessel Selection and Combat Load Planning](https://www.army.mil/article/280367/automated_vessel_selection_and_combat_load_planning) (2024)
+### Recent essays
+
+<ul class="entry-list" data-external-feed="true">
+{% for e in site.data.writing.essays limit: 3 %}
+  <li>
+    <a class="entry-row" href="{{ e.url | escape }}">
+      <time class="entry-date" datetime="{{ e.date | escape }}">{{ e.date | date: "%b %-d, %Y" }}</time>
+      <span class="entry-content">
+        <span class="entry-title">{{ e.title | escape }}</span>
+      </span>
+    </a>
+  </li>
+{% endfor %}
+</ul>
+
+### Recent dispatches
+
+<ul class="entry-list" data-external-feed="true">
+{% for e in site.data.writing.dispatches limit: 3 %}
+  <li>
+    <a class="entry-row" href="{{ e.url | escape }}">
+      <time class="entry-date" datetime="{{ e.date | escape }}">{{ e.date | date: "%b %-d, %Y" }}</time>
+      <span class="entry-content">
+        <span class="entry-title">{{ e.title | escape }}</span>
+      </span>
+    </a>
+  </li>
+{% endfor %}
+</ul>
 
 ## Profiles
 
