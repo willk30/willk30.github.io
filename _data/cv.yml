@@ -17,6 +17,10 @@
           link: https://github.com/willk30
         - name: LinkedIn
           link: https://www.linkedin.com/in/william-kirschenman-11a78989/
+        - name: Substack
+          link: https://willk30.substack.com
+        - name: ResearchGate
+          link: https://www.researchgate.net/profile/William-Kirschenman
 
 - title: Education
   type: time_table
@@ -36,6 +40,18 @@
     - title: B.S., Mechanical Engineering
       institution: United States Military Academy, West Point, NY
       year: 2010
+
+- title: Academic Appointments
+  type: time_table
+  contents:
+    - title: Assistant Professor
+      institution: Operations Research Department, Naval Postgraduate School, Monterey, CA
+      year: 2026 - present
+      description:
+        - Teaching in the computational methods sequence for the Operations Analysis curriculum (OA3802 Computational Methods for Data Analytics; OA4910 Python Boot Camp; OA4802 Case Studies in Operations Research).
+        - Program Officer, Data Science Certificate (Curriculum 268) and Artificial Intelligence for Military Decision Advantage Certificate (Curriculum 169).
+        - Research in combinatorial and spatial optimization, GPU-accelerated solvers, and weight-space analysis and local deployment of open-weight language models.
+        - Advising master's thesis students on optimization, military healthcare staffing, and defense logistics.
 
 - title: Fellowships and Awards
   type: time_table
@@ -65,64 +81,6 @@
       institution: George Mason University
       year: 2020
 
-- title: Publications
-  type: list
-  contents:
-    - 'Kirschenman, W., Heese, H.S., Kay, M., King, R., McConnell, B. (2026). Enhancing Military Load Planning: A Prioritized 2-D Orthogonal Packing Approach. <em>Omega</em>, 145, 103638. <a href="https://doi.org/10.1016/j.omega.2026.103638">doi:10.1016/j.omega.2026.103638</a>'
-    - 'Kirschenman, W., Heese, H.S., Kay, M., King, R., McConnell, B. (2026). The 2-D Orthogonal Packing Problem with Multiple Levels of Prioritization: A Spatial Optimization Perspective. <em>Naval Research Logistics</em>, 1–22. <a href="https://doi.org/10.1002/nav.70087">doi:10.1002/nav.70087</a>'
-    - 'Kirschenman, W., Constantino, J., Heese, H.S., King, R., McConnell, B. (2026). Automating Combat Loading to Strengthen LSCO Readiness. <em>Army Sustainment</em>, 58(3). <a href="https://www.army.mil/article/293624/automating_combat_loading_to_strengthen_lsco_readiness">Link</a>'
-    - 'Kirschenman, W., McConnell, B., King, R. (2024). Automated Vessel Selection and Combat Load Planning. <em>Army Sustainment</em>, 56(4), 58–61. <a href="https://www.army.mil/article/280367/automated_vessel_selection_and_combat_load_planning">Link</a>'
-    - 'Full list with links on the <a href="/publications/">publications page</a>; presentations on the <a href="/talks/">talks page</a>.'
-
-- title: Academic Appointments
-  type: time_table
-  contents:
-    - title: Assistant Professor
-      institution: Operations Research Department, Naval Postgraduate School, Monterey, CA
-      year: 2026 –
-      description:
-        - Teaching in the computational methods sequence for the Operations Analysis curriculum (OA3802 Computational Methods for Data Analytics; OA4910 Python Boot Camp).
-        - Program Officer, Artificial Intelligence for Military Decision Advantage Certificate (Curriculum 169).
-        - Research in combinatorial and spatial optimization, packing and loading problems, and matheuristic and metaheuristic solution methods.
-        - Advising master's thesis students on optimization and defense logistics topics.
-
-- title: Teaching
-  type: time_table
-  contents:
-    - title: OA3802 Computational Methods for Data Analytics
-      institution: Naval Postgraduate School · Instructor; two sections
-      year: Fall 2026
-    - title: "OA4910 Special Topics: Python Boot Camp"
-      institution: Naval Postgraduate School · Co-instructor; 5.5-week boot camp
-      year: Summer 2026
-    - title: Introduction to Python
-      institution: ISE/OR Ph.D. Student Bootcamp, North Carolina State University · Invited instructor
-      year: August 2025
-      description:
-        - One-day module for incoming Ph.D. students. <a href="https://github.com/willk30/python-bootcamp-student">Course materials</a>
-
-- title: Thesis Advising
-  type: time_table
-  contents:
-    - title: Capt Samantha Brooker, U.S. Air Force · Co-advisor
-      institution: Naval Postgraduate School
-      year: Spring 2027 (in progress)
-      description:
-        - "Working topic: Quantifying Healthcare Delivery Opportunity Cost of Military Manpower Devoted to Exercises and Deployments"
-    - title: MAJ Brandon De La Rosa, U.S. Army · Second reader
-      institution: Naval Postgraduate School
-      year: Spring 2027 (in progress)
-      description:
-        - Optimizing the Location of Unmanned Maritime Logistics Bases in the Pacific
-    - title: ENS Anthony Todd, U.S. Navy · Second reader
-      institution: Naval Postgraduate School
-      year: Spring 2027 (in progress)
-    - title: ENS Andrew Vandergrift, U.S. Navy · Co-advisor
-      institution: Naval Postgraduate School
-      year: Spring 2027 (in progress)
-      description:
-        - Optimizing Troop and Equipment Load Allocation for Airborne Operations
-
 - title: Academic Service
   type: time_table
   contents:
@@ -133,37 +91,37 @@
       institution: College of Engineering Smooth Sailing Series, North Carolina State University
       year: 2025
       description:
-        - Nominated by the department to serve on a university-wide panel advising new engineering Ph.D. students; participated in all iterations.
+        - Nominated by the department to serve on a university-wide panel advising new engineering Ph.D. students across every iteration of the series.
 
 - title: Professional Experience
   type: time_table
   contents:
     - title: Combat Operations Analyst
       institution: The Research and Analysis Center (TRAC), Army Futures Command, White Sands Missile Range, NM
-      year: August 2020 – May 2023
+      year: August 2020 - May 2023
       description:
-        - Led development of TRAC's Visualization Application with Data collection in R (VADR), a cloud-based planning and analytical tool for wargaming and other data collection events.
+        - Led development of TRAC's Visualization Application with Data collection in R (VADR), a cloud-based planning and analytical tool for wargaming and data collection events.
         - Led planning, execution, and analysis for AFC's 2020 Capstone Wargame focused on the U.S. European Command area of responsibility.
         - Planned and executed warfighter touchpoints, operational unit focus groups, and a strategic commanders assessment for AFC's Project Convergence 22, a Combined Joint Force experiment.
     - title: Company Commander; Brigade Engineer Plans Officer
       institution: 2nd Infantry Brigade Combat Team, 4th Infantry Division, Fort Carson, CO
-      year: August 2015 – December 2018
+      year: August 2015 - December 2018
       description:
         - Commanded two engineer companies of over 100 Soldiers each, responsible for all training, morale, and equipment valued in excess of $35 million.
         - Primary engineer planner for a 3,500-Soldier brigade combat team and plans officer for combined joint engineer operations in southern Afghanistan.
     - title: Operations Officer, G-3 Engineer Section
       institution: 2nd Infantry Division, Camp Red Cloud, Republic of Korea
-      year: July 2014 – July 2015
+      year: July 2014 - July 2015
       description:
-        - Planned, synchronized, and assessed engineer operations for the ROK–U.S. Combined 2nd Infantry Division.
+        - Planned, synchronized, and assessed engineer operations for the ROK-U.S. Combined 2nd Infantry Division.
     - title: Engineer Company Commander Advisor
       institution: Security Force Advise and Assist Team 2, Logar Province, Afghanistan
-      year: December 2012 – September 2013
+      year: December 2012 - September 2013
       description:
         - Advised an Afghan National Army engineer company commander over nine months in all areas of command.
     - title: Company Executive Officer; Platoon Leader
       institution: 11th Engineer Battalion, 20th Engineer Brigade, Fort Benning, GA
-      year: February 2011 – December 2013
+      year: February 2011 - December 2013
       description:
         - Managed operations, training, and maintenance for a 198-Soldier engineer company.
         - Led a 64-Soldier engineer platoon responsible for equipment valued in excess of $20 million.
@@ -176,24 +134,24 @@
         - Julia, Python, R, SQL
     - title: Scientific computing and optimization
       items:
-        - Mathematical programming (exact methods, matheuristics, complex solver callbacks, warm-starting, solver parameter tuning)
-        - High-performance computing; distributed and parallel computing on CPU and GPU; Bayesian inference
-        - Gurobi, CPLEX, JuMP, R Shiny
-    - title: AI development
+        - Mathematical programming (exact methods, matheuristics, solver callbacks, warm-starting, parameter tuning)
+        - High-performance computing, distributed and parallel computing on CPU and GPU, Bayesian inference
+        - Gurobi, NVIDIA cuOpt, CPLEX, JuMP, R Shiny
+    - title: AI systems and engineering
       items:
-        - Agentic AI; machine and deep learning (computer vision)
-        - LLM abliteration and multi-GPU API serving (NVIDIA GB300)
-        - PyTorch, CUDA, ROCm; Claude Code, Codex, Cursor
+        - Open-weight LLM inference, weight-space analysis, and GPU-accelerated optimization (NVIDIA GB300, cuOpt, PyTorch, MLX, CUDA)
+        - Agentic coding workflows and automated verification suites
+        - Computer vision and deep learning on PyTorch and ROCm
     - title: Developer tools
       items:
         - Git, Subversion (SVN)
-        - Collaborative software development; object-oriented programming
+        - Collaborative software development, object-oriented programming
 
 - title: Professional Memberships
   type: list
   contents:
-    - Military Operations Research Society (MORS), 2021 – present
-    - Institute for Operations Research and the Management Sciences (INFORMS), 2023 – present
+    - Military Operations Research Society (MORS), 2021 - present
+    - Institute for Operations Research and the Management Sciences (INFORMS), 2023 - present
     - Engineer Intern, State of New York, 2010
 
 - title: Selected Military Awards
@@ -205,5 +163,5 @@
 - title: Community Service
   type: list
   contents:
-    - Cub Scout leader, White Sands Missile Range, NM, 2021 – 2022
-    - Pianist, Cascade Hills Church (GA) and Joyful Baptist Church (CO), 2011 – 2018
+    - Cub Scout leader, White Sands Missile Range, NM, 2021 - 2022
+    - Pianist, Cascade Hills Church (GA) and Joyful Baptist Church (CO), 2011 - 2018

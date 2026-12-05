@@ -2,11 +2,12 @@
 layout: page
 title: Talks
 permalink: /talks/
-description: Seminars, conference talks, and posters.
+description: Award lectures, invited seminars, conference talks, and posters.
 nav: true
 nav_order: 5
 ---
 
+{% assign today = site.time | date: "%Y-%m-%d" %}
 {% assign talks = site.data.talks | sort: "date" | reverse %}
 {% assign years = talks | map: "year" | uniq %}
 <div class="talks">
@@ -14,21 +15,17 @@ nav_order: 5
   <h2 class="year-heading">{{ year }}</h2>
   {% for t in talks %}
     {% if t.year == year %}
-    <div class="talk-item{% if t.upcoming %} upcoming{% endif %}">
-      <div class="talk-meta">
-        <span class="talk-type">{{ t.type }}</span>
-        {% if t.upcoming %}<span class="tag tag-accent">Upcoming</span>{% endif %}
-        {% if t.award %}<span class="tag tag-award"><i class="fa-solid fa-award"></i> {{ t.award }}</span>{% endif %}
-      </div>
-      <h3 class="talk-title">{{ t.title }}</h3>
-      <p class="talk-venue">{{ t.event }}{% if t.location %}, {{ t.location }}{% endif %}{% if t.when %} · {{ t.when }}{% endif %}</p>
-      {% if t.coauthors %}<p class="talk-coauthors">with {{ t.coauthors }}</p>{% endif %}
+    <article class="entry-block">
+      <h3>{{ t.title }}</h3>
+      <p class="entry-meta">{{ t.type }} · {{ t.event }}{% if t.location %}, {{ t.location }}{% endif %}{% if t.when %} · {{ t.when }}{% endif %}{% if t.date > today %} · Upcoming{% endif %}</p>
+      {% if t.award %}<p class="entry-award">{{ t.award }}</p>{% endif %}
+      {% if t.coauthors %}<p class="entry-meta">with {{ t.coauthors }}</p>{% endif %}
       {% if t.links %}
-      <p class="talk-links">
-        {% for l in t.links %}<a href="{{ l.url }}" class="btn btn-sm z-depth-0" role="button">{{ l.name }}</a>{% endfor %}
+      <p class="inline-links">
+        {% for l in t.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}
       </p>
       {% endif %}
-    </div>
+    </article>
     {% endif %}
   {% endfor %}
 {% endfor %}

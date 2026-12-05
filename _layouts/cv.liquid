@@ -1,117 +1,147 @@
 ---
 layout: default
 ---
-{% unless site.data.resume %}
-  <div class="post">
-    <header class="post-header">
-      <h1 class="post-title">
-        {{ page.title }}
-        {% if page.cv_pdf %}
-          <a
-            href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url}}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="float-right"
-            ><i class="fa-solid fa-file-pdf"></i
-          ></a>
-        {% endif %}
-      </h1>
+<div class="page-wrap cv-wrap">
+  <header class="page-head cv-head">
+    <div>
+      <h1>{{ page.title }}</h1>
       {% if page.description %}
-        <p class="post-description">{{ page.description }}</p>
+        <p class="page-desc">{{ page.description }}</p>
       {% endif %}
-    </header>
+    </div>
+    {% if page.cv_pdf %}
+      <a class="cta-btn cv-pdf-btn" href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}" target="_blank" rel="noopener noreferrer">
+        {% include icons.liquid name="pdf" %}
+        <span>Download PDF</span>
+      </a>
+    {% endif %}
+  </header>
 
-    <article>
-      <div class="cv">
-        {% for entry in site.data.cv %}
-          <a class="anchor" id="{{ entry.title }}"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ entry.title }}</h3>
-            <div>
-              {% if entry.type == 'list' %}
-                {% include cv/list.liquid %}
-              {% elsif entry.type == 'map' %}
-                {% include cv/map.liquid %}
-              {% elsif entry.type == 'nested_list' %}
-                {% include cv/nested_list.liquid %}
-              {% elsif entry.type == 'time_table' %}
-                {% include cv/time_table.liquid %}
-              {% elsif entry.type == 'list_groups' %}
-                {% include cv/list_groups.liquid %}
-              {% else %}
-                {{ entry.contents }}
-              {% endif %}
-            </div>
-          </div>
-        {% endfor %}
-      </div>
-    </article>
-  </div>
-{% else %}
-  <div class="post">
-    <header class="post-header">
-      <h1 class="post-title">
-        {{ page.title }}
-        {% if page.cv_pdf %}
-          <a
-            href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url}}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="float-right"
-            ><i class="fa-solid fa-file-pdf"></i
-          ></a>
+  <div class="cv-sections">
+    {% for entry in site.data.cv %}
+      <section class="cv-section" id="{{ entry.title | slugify }}">
+        <h2 class="cv-section-title">{{ entry.title }}</h2>
+        {% if entry.type == 'map' %}
+          <dl class="cv-map">
+            {% for row in entry.contents %}
+              <dt>{{ row.name }}</dt>
+              <dd>
+                {% if row.value %}
+                  {% if row.name == 'Email' %}
+                    <a href="mailto:{{ row.value | encode_email }}">{{ row.value }}</a>
+                  {% else %}
+                    {{ row.value }}
+                  {% endif %}
+                {% endif %}
+                {% if row.links %}
+                  <span class="cv-inline-links">
+                    {% for l in row.links %}
+                      <a href="{{ l.link }}">{{ l.name }}</a>{% unless forloop.last %} · {% endunless %}
+                    {% endfor %}
+                  </span>
+                {% endif %}
+              </dd>
+            {% endfor %}
+          </dl>
+        {% elsif entry.type == 'time_table' %}
+          <ul class="cv-timeline">
+            {% for item in entry.contents %}
+              <li class="cv-entry">
+                <div class="cv-year">{{ item.year }}</div>
+                <div class="cv-detail">
+                  <div class="cv-role">{{ item.title }}</div>
+                  {% if item.institution %}<div class="cv-org">{{ item.institution }}</div>{% endif %}
+                  {% if item.description %}
+                    <ul class="cv-bullets">
+                      {% for d in item.description %}
+                        <li>{{ d }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% elsif entry.type == 'nested_list' %}
+          <ul class="cv-nested">
+            {% for grp in entry.contents %}
+              <li>
+                <strong>{{ grp.title }}:</strong>
+                {{ grp.items | join: '; ' }}
+              </li>
+            {% endfor %}
+          </ul>
+        {% elsif entry.type == 'list' %}
+          <ul class="cv-bullets">
+            {% for item in entry.contents %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
         {% endif %}
-      </h1>
-      {% if page.description %}
-        <p class="post-description">{{ page.description }}</p>
+      </section>
+
+      {% if entry.title == 'Fellowships and Awards' %}
+        <section class="cv-section" id="publications">
+          <h2 class="cv-section-title">Publications</h2>
+          {{ content }}
+        </section>
+
+        <section class="cv-section" id="teaching">
+          <h2 class="cv-section-title">Teaching</h2>
+          <ul class="cv-timeline">
+            {% for c in site.data.teaching.nps %}
+              <li class="cv-entry">
+                <div class="cv-year">{{ c.terms }}</div>
+                <div class="cv-detail">
+                  <div class="cv-role">{{ c.code }}: {{ c.title }}</div>
+                  <div class="cv-org">Naval Postgraduate School · {{ c.role }}</div>
+                </div>
+              </li>
+            {% endfor %}
+            {% for c in site.data.teaching.ncsu %}
+              <li class="cv-entry">
+                <div class="cv-year">{{ c.terms }}</div>
+                <div class="cv-detail">
+                  <div class="cv-role">{{ c.code }}: {{ c.title }}</div>
+                  <div class="cv-org">North Carolina State University · {{ c.role }}</div>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section class="cv-section" id="thesis-advising">
+          <h2 class="cv-section-title">Thesis Advising</h2>
+          <ul class="cv-timeline">
+            {% for adv in site.data.advising %}
+              <li class="cv-entry">
+                <div class="cv-year">{{ adv.term }}</div>
+                <div class="cv-detail">
+                  <div class="cv-role">{{ adv.rank_name }}, {{ adv.service }} · {{ adv.role }}</div>
+                  <div class="cv-org"><em>{{ adv.title }}</em></div>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section class="cv-section" id="presentations">
+          <h2 class="cv-section-title">Selected Presentations</h2>
+          {% assign cv_talks = site.data.talks | sort: 'date' | reverse %}
+          <ul class="cv-timeline">
+            {% for t in cv_talks limit: 5 %}
+              <li class="cv-entry">
+                <div class="cv-year">{{ t.when }}</div>
+                <div class="cv-detail">
+                  <div class="cv-role">{{ t.title }}</div>
+                  <div class="cv-org">{{ t.type }} · {{ t.event }}{% if t.location %}, {{ t.location }}{% endif %}</div>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+          <p class="cv-more-note">All {{ site.data.talks.size }} seminars, conference talks, and posters (with slides where available) are on the <a href="{{ '/talks/' | relative_url }}">talks page</a>.</p>
+        </section>
       {% endif %}
-    </header>
-
-    <article>
-      <div class="cv">
-        {% for data in site.data.resume %}
-          {% if site.jsonresume and site.jsonresume.size > 0 %}
-            {% unless site.jsonresume contains data[0] %}
-              {% continue %}
-            {% endunless %}
-          {% endif %}
-          {% if data[0] == 'meta' or data[1].size == 0 %} {% continue %} {% endif %}
-          <a class="anchor" id="{{ data[0] }}"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ data[0] | capitalize }}</h3>
-            <div>
-              {% case data[0] %}
-                {% when 'basics' %}
-                  {% include resume/basics.liquid %}
-                {% when 'education' %}
-                  {% include resume/education.liquid %}
-                {% when 'work' %}
-                  {% include resume/work.liquid %}
-                {% when 'volunteer' %}
-                  {% include resume/volunteer.liquid %}
-                {% when 'projects' %}
-                  {% include resume/projects.liquid %}
-                {% when 'awards' %}
-                  {% include resume/awards.liquid %}
-                {% when 'skills' %}
-                  {% include resume/skills.liquid %}
-                {% when 'publications' %}
-                  {% include resume/publications.liquid %}
-                {% when 'languages' %}
-                  {% include resume/languages.liquid %}
-                {% when 'interests' %}
-                  {% include resume/interests.liquid %}
-                {% when 'certificates' %}
-                  {% include resume/certificates.liquid %}
-                {% when 'references' %}
-                  {% include resume/references.liquid %}
-                {% else %}
-
-              {% endcase %}
-            </div>
-          </div>
-        {% endfor %}
-      </div>
-    </article>
+    {% endfor %}
   </div>
-{% endunless %}
+</div>

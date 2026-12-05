@@ -2,52 +2,63 @@
 layout: page
 title: Teaching
 permalink: /teaching/
-description: Courses I teach at NPS and have taught elsewhere.
+description: Courses I teach at NPS, workshops taught elsewhere, and current master's thesis advising.
 nav: true
-nav_order: 1
+nav_order: 3
 ---
 
-At NPS I teach in the OR department's computational methods sequence. Practical stuff: get data, clean it, analyze it, automate the boring parts, and use remote or HPC resources without fear. AI coding assistants are in the mix too — with the verification habits you need so they don't quietly invent things.
+At NPS I teach in the Operations Research Department's computational methods sequence. Students learn how to pull messy data, structure and store it, automate repetitive analysis, and run serious workloads on remote HPC and GPU systems. We also use AI coding assistants alongside explicit verification habits so students catch fabricated code or bad assumptions before trusting an output.
 
 ## Naval Postgraduate School
 
 {% for c in site.data.teaching.nps %}
-<div class="course-card">
-  <div class="course-head">
-    <span class="course-code">{{ c.code }}</span>
-    <span class="course-role">{{ c.role }}</span>
-  </div>
-  <h3 class="course-title">{{ c.title }}</h3>
-  <p class="course-terms">{{ c.terms }}</p>
-  <p class="course-desc">{{ c.description }}</p>
-  {% if c.links %}<p class="course-links">{% for l in c.links %}<a href="{{ l.url }}" class="btn btn-sm z-depth-0" role="button">{{ l.name }}</a>{% endfor %}</p>{% endif %}
-</div>
+<article class="entry-block">
+  <h3>{{ c.code }}: {{ c.title }}</h3>
+  <p class="entry-meta">{{ c.role }} · {{ c.terms }}</p>
+  <p>{{ c.description }}</p>
+  {% if c.links %}
+    <p class="inline-links">
+      {% for l in c.links %}
+        <a href="{{ l.url }}">{{ l.name }}</a>
+      {% endfor %}
+    </p>
+  {% endif %}
+</article>
 {% endfor %}
 
 ## North Carolina State University
 
 {% for c in site.data.teaching.ncsu %}
-<div class="course-card">
-  <div class="course-head">
-    <span class="course-code">{{ c.code }}</span>
-    <span class="course-role">{{ c.role }}</span>
-  </div>
-  <h3 class="course-title">{{ c.title }}</h3>
-  <p class="course-terms">{{ c.terms }}</p>
-  <p class="course-desc">{{ c.description }}</p>
-  {% if c.links %}<p class="course-links">{% for l in c.links %}<a href="{{ l.url }}" class="btn btn-sm z-depth-0" role="button">{{ l.name }}</a>{% endfor %}</p>{% endif %}
-</div>
+<article class="entry-block">
+  <h3>{{ c.code }}: {{ c.title }}</h3>
+  <p class="entry-meta">{{ c.role }} · {{ c.terms }}</p>
+  <p>{{ c.description }}</p>
+  {% if c.links %}
+    <p class="inline-links">
+      {% for l in c.links %}
+        <a href="{{ l.url }}">{{ l.name }}</a>
+      {% endfor %}
+    </p>
+  {% endif %}
+</article>
 {% endfor %}
 
 ## Thesis advising
 
-At NPS I am currently advising or serving as second reader for master's theses in Spring 2027:
+I am currently advising or serving as second reader for these NPS master's theses:
 
-- **Capt Samantha Brooker**, U.S. Air Force (co-advisor) — quantifying healthcare delivery opportunity cost of military manpower devoted to exercises and deployments
-- **MAJ Brandon De La Rosa**, U.S. Army (second reader) — optimizing the location of unmanned maritime logistics bases in the Pacific
-- **ENS Anthony Todd**, U.S. Navy (second reader)
-- **ENS Andrew Vandergrift**, U.S. Navy (co-advisor) — optimizing troop and equipment load allocation for airborne operations
+<ul class="advising-list">
+{% for adv in site.data.advising %}
+  <li class="advising-item">
+    <div class="advising-who">
+      <span class="advising-student">{{ adv.rank_name }}</span>, {{ adv.service }}
+      <span class="advising-meta">{{ adv.role }} · {{ adv.term }}</span>
+    </div>
+    <div class="advising-topic">{{ adv.title }}</div>
+  </li>
+{% endfor %}
+</ul>
 
-## For students
+## For prospective NPS students
 
-If you are an NPS student interested in a thesis in optimization, computational methods, or defense logistics, I would be glad to talk. Email me with a short note on what you are interested in and the courses you have taken so far.
+If you are an NPS student looking for a thesis topic in optimization, computational methods, defense logistics, or applied AI workflows, email me with a short note on what interests you and the courses you have completed so far.

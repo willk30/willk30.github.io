@@ -1,42 +1,62 @@
 essays:
-  - title: Stop Using One AI Model for Every Task
+  - title: "One Homebase for All My Agents"
+    date: 2026-11-23
+    url: "https://willk30.substack.com/p/one-homebase-for-all-my-agents"
+    subtitle: "Why T3 Code is the new way I work with agents."
+  - title: "Stop Using One AI Model for Every Task"
     date: 2026-10-11
-    url: https://willk30.substack.com/p/stop-using-one-ai-model-for-every
-  - title: I Fell in Love with Programming… and I'd Rather Retire Than Give It Up
+    url: "https://willk30.substack.com/p/stop-using-one-ai-model-for-every"
+    subtitle: "How I let a strong orchestrator hand each piece of work to whichever model, from any provider, fits it best, run research loops overnight for a few percent..."
+  - title: "I Fell in Love with Programming… and I'd Rather Retire Than Give It Up"
     date: 2026-09-27
-    url: https://willk30.substack.com/p/i-fell-in-love-with-programming-and
-  - title: Your Agent Can't Read Your Mind
+    url: "https://willk30.substack.com/p/i-fell-in-love-with-programming-and"
+    subtitle: "That's how Ruby on Rails creator DHH felt about coding in July 2025. A year later, he gave it up, and he's thrilled. His turnaround shows where AI agents..."
+  - title: "Your Agent Can't Read Your Mind"
     date: 2026-07-06
-    url: https://willk30.substack.com/p/your-agent-cant-read-your-mind
-  - title: A Field Guide to Coding-Agent Harnesses
+    url: "https://willk30.substack.com/p/your-agent-cant-read-your-mind"
+    subtitle: "Agents are good enough now that most bad results come from a vague prompt, not a weak model. Briefing one well is a skill, and you do not need to be a..."
+  - title: "A Field Guide to Coding-Agent Harnesses"
     date: 2026-05-11
-    url: https://willk30.substack.com/p/a-field-guide-to-coding-agent-harnesses
-  - title: Bring AI Into Your Workspace
+    url: "https://willk30.substack.com/p/a-field-guide-to-coding-agent-harnesses"
+    subtitle: "An opinionated, practical map of why coding agents feel different depending on what they can see, touch, remember, and show you for review."
+  - title: "Bring AI Into Your Workspace"
     date: 2026-04-30
-    url: https://willk30.substack.com/p/bring-ai-into-your-workspace
-  - title: The Cheap AI Era Is Starting to Shift
-    date: 2026-04-27
-    url: https://willk30.substack.com/p/the-cheap-ai-era-is-starting-to-shift
+    url: "https://willk30.substack.com/p/bring-ai-into-your-workspace"
+    subtitle: "What changes when you stop carrying context to a chatbot and start using agents where your files, notes, code, and projects already live."
+  - title: "The Cheap AI Era Is Starting to Shift"
+    date: 2026-04-28
+    url: "https://willk30.substack.com/p/the-cheap-ai-era-is-starting-to-shift"
+    subtitle: "The signs are pointing toward a world where frontier AI access is less flat-rate, more tiered, and more tied to the real cost of inference."
   - title: "Don't Just Read the Takes. Test the Models."
-    date: 2026-04-26
-    url: https://willk30.substack.com/p/dont-just-read-the-takes-test-the
+    date: 2026-04-27
+    url: "https://willk30.substack.com/p/dont-just-read-the-takes-test-the"
+    subtitle: "Why the real story in AI is not just model releases, but how they behave inside actual workflows."
 
 dispatches:
+  - title: "Amazon Ergo, Qwen4-35B-A3B, and the Post-Quantum Rush"
+    date: 2026-12-05
+    url: "https://willk30.substack.com/p/amazon-ergo-qwen4-35b-a3b-and-the"
+    subtitle: "The AI topics that caught my attention over the past week, as of December 4, 2026."
+  - title: "OpenAI's 7x Pretraining Surge, Anthropic's Post-IPO Backlash, and Jensen Huang's Return"
+    date: 2026-11-29
+    url: "https://willk30.substack.com/p/openais-7x-pretraining-surge-anthropics"
+    subtitle: "The AI topics that caught my attention over the past week, as of November 28, 2026."
+  - title: "Gemini 4 Neon, GPT-6.2 Astra/Sol, and the Riemann Hypothesis Proof"
+    date: 2026-11-21
+    url: "https://willk30.substack.com/p/gemini-4-neon-gpt-62-astrasol-and"
+    subtitle: "The AI topics that caught my attention over the past week, as of November 20, 2026."
+  - title: "Claude Fable 5.2, Nvidia CEO Destroyed by Chinese Model, and Meta's Muse Ember | Field Dispatch 0029"
+    date: 2026-11-13
+    url: "https://willk30.substack.com/p/claude-fable-52-nvidia-ceo-destroyed"
+    subtitle: "The AI topics that caught my attention over the past week, as of November 12, 2026."
   - title: "OpenAI Disproves Exponential Time Hypothesis, Gemini 4 Carbon, and GPT-6.1 Terra"
     date: 2026-11-07
-    url: https://willk30.substack.com/p/openai-disproves-exponential-time
+    url: "https://willk30.substack.com/p/openai-disproves-exponential-time"
+    subtitle: "The AI topics that caught my attention over the past two weeks, as of November 6, 2026."
   - title: "Black October, Claude Duet, and Block's Speech-Only Voice Model | Field Dispatch 0027"
     date: 2026-10-24
-    url: https://willk30.substack.com/p/black-october-claude-duet-and-blocks
-  - title: "Meta's Muse Wonder and Spark Open, Gemini 4 Argon, and Reverse Engineer Anything (REA) | Field Dispatch 0026"
-    date: 2026-10-17
-    url: https://willk30.substack.com/p/metas-muse-wonder-and-spark-open
-  - title: "Claude Haiku 5.5, OpenAI Solves Math, and Mistral's “Le Chonk” | Field Dispatch 0025"
-    date: 2026-10-10
-    url: https://willk30.substack.com/p/claude-haiku-55-openai-solves-math
-  - title: "OpenAI's DevDay, Meta's Muse Gadgets, and Claude Sonnet 5.5 | Field Dispatch 0024"
-    date: 2026-10-03
-    url: https://willk30.substack.com/p/openais-devday-metas-muse-gadgets
+    url: "https://willk30.substack.com/p/black-october-claude-duet-and-blocks"
+    subtitle: "The AI topics that caught my attention over the past week, as of October 23, 2026."
 
 media:
   - title: From Mentee to Mentor
@@ -50,7 +70,7 @@ media:
   - title: "Cracking the Packing Code"
     date: 2026-08-20
     description: >-
-      Coverage of the Omega and Naval Research Logistics papers on priority-aware packing — item priority, location,
+      Coverage of the Omega and Naval Research Logistics papers on priority-aware packing, covering item priority, location,
       and weight distribution for combat loading and related logistics.
     links:
       - name: NC State News

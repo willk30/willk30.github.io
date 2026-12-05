@@ -1,0 +1,27 @@
+- name: Samantha Brooker
+  rank_name: Capt Samantha Brooker
+  service: U.S. Air Force
+  role: Co-advisor
+  term: Spring 2027 (in progress)
+  title: Quantifying Healthcare Delivery Opportunity Cost of Military Manpower Devoted to Deployments and Exercises
+
+- name: Brandon De La Rosa
+  rank_name: MAJ Brandon De La Rosa
+  service: U.S. Army
+  role: Second reader
+  term: Spring 2027 (in progress)
+  title: Optimizing the Location of Unmanned Maritime Logistics Bases in the Pacific
+
+- name: Anthony Todd
+  rank_name: ENS Anthony Todd
+  service: U.S. Navy
+  role: Second reader
+  term: Spring 2027 (in progress)
+  title: Simulation-Based Metaheuristic Optimization for Naval Aviation Endurance Supply
+
+- name: Andrew Vandergrift
+  rank_name: ENS Andrew Vandergrift
+  service: U.S. Navy
+  role: Co-advisor
+  term: Spring 2027 (in progress)
+  title: Optimizing Troop and Equipment Load Allocation for Airborne Operations

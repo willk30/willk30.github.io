@@ -5,7 +5,6 @@
   when: October 2026
   date: "2026-10-25"
   year: 2026
-  upcoming: true
 
 - title: A Multi-Level Prioritized Packing Framework for Spatial Optimization
   type: Invited seminar

@@ -1,55 +1,32 @@
 # willk30.github.io
 
-Personal academic website for William Kirschenman, Assistant Professor of Operations Research at the Naval Postgraduate School. Built with [Jekyll](https://jekyllrb.com/) and the [al-folio](https://github.com/alshedivat/al-folio) theme (vendored into this repo), deployed to GitHub Pages by the workflow in `.github/workflows/deploy.yml` on every push to `master`.
+Personal academic website for William Kirschenman, Assistant Professor of Operations Research at the Naval Postgraduate School. Built with [Jekyll](https://jekyllrb.com/) and `jekyll-scholar` with a restrained academic serif/sans design, and deployed to GitHub Pages via `.github/workflows/deploy.yml`.
 
 Live site: https://willk30.github.io
 
-## Editing content
+## Structure
 
 | What | Where |
 |---|---|
-| Home page bio | `_pages/about.md` |
+| Home page bio and path | `_pages/about.md` |
 | Research overview | `_pages/research.md` |
-| Publications | `_bibliography/papers.bib` (rendered by jekyll-scholar; venue badges in `_data/venues.yml`) |
-| Talks | `_data/talks.yml` (rendered by `_pages/talks.md`) |
-| Teaching | `_data/teaching.yml` (rendered by `_pages/teaching.md`) |
-| Writing, media | `_data/writing.yml` (rendered by `_pages/writing.md`) |
-| CV page | `_data/cv.yml`; PDF at `assets/pdf/Kirschenman_CV.pdf` |
-| News items | `_news/YYYY-MM-DD-slug.md` (newest six show on the home page; all show at `/news/`) |
-| Slides, posters | `files/` and `documents/` (paths referenced from the CV PDF) |
-| Site settings, social links | `_config.yml` |
-| Styling overrides | `_sass/_custom.scss` |
+| Publications | `_bibliography/papers.bib` (venue badges in `_data/venues.yml`) |
+| Teaching and thesis advising | `_data/teaching.yml` and `_data/advising.yml` (rendered on `/teaching/` and `/cv/`) |
+| Talks | `_data/talks.yml` (rendered on `/talks/` and `/cv/`) |
+| Writing and press | `_data/writing.yml` (synced daily from Substack via `scripts/sync_substack.py`) |
+| CV page and public PDF | `_data/cv.yml`, `cv-src/Kirschenman_CV.tex`, `assets/pdf/Kirschenman_CV.pdf`, `files/Kirschenman_CV.pdf` |
+| News items | `_news/YYYY-MM-DD-slug.md` (newest six show on Home; all show on `/news/`) |
+| Teaching explainers | `materials/` (standalone HTML copied verbatim) |
+| Slides and posters | `files/` and `documents/` |
+| Styles and scripts | `assets/css/main.scss`, `assets/js/theme-init.js`, `assets/js/site.js` |
 
-### Adding a publication
-
-Append a BibTeX entry to `_bibliography/papers.bib`. Custom fields the layout understands:
-
-- `abbr` venue badge (colors/URLs in `_data/venues.yml`)
-- `keywords` one of `refereed`, `trade`, `thesis` (controls which section it appears in)
-- `selected={true}` shows it on the home page
-- `html` publisher link, `pdf`, `preprint`, `data`, `code`, `slides`, `poster`
-- `bibtex_show={true}` adds a BibTeX button
-
-### Adding a news item
-
-Create `_news/2026-10-25-informs-2026.md`:
-
-```yaml
----
-layout: post
-date: 2026-10-25 12:00:00-0700
-inline: true
-related_posts: false
----
-
-One or two sentences, with links.
-```
-
-## Local development
+## Local development and verification
 
 ```bash
 bundle install
-bundle exec jekyll serve --livereload
+python3 scripts/sync_substack.py --non-fatal
+bundle exec jekyll build --trace
+python3 scripts/verify_site.py _site
 ```
 
-Ruby 3.2+ and Bundler are required. The `npm` step in the deploy workflow is a no-op kept for parity with upstream al-folio.
+Ruby 3.3+ and Bundler are required for local Jekyll builds; Python 3 stdlib powers Substack syncing and pre-flight verification; Tectonic builds the sanitized public CV PDF from `cv-src/Kirschenman_CV.tex`.

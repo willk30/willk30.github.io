@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Agentic AI — From Answers to Work | OA3801</title>
+<style>
+  :root{
+    --navy:#081b33;--navy2:#0d294b;--paper:#f7f3e8;--ink:#122033;
+    --cyan:#65d6e8;--gold:#f3c969;--coral:#ff8066;--green:#82d4a4;
+    --muted:#a8bacd;--line:rgba(255,255,255,.18);--shadow:0 24px 90px rgba(0,0,0,.35);
+    --serif:Cambria,"Times New Roman",serif;--sans:Aptos,Calibri,"Segoe UI",sans-serif;
+    --mono:"Cascadia Code",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#03101f;color:white}
+  body{font-family:var(--sans)}
+  a{color:inherit}
+  button{font:inherit}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .deck{position:relative;width:100%;height:100%;isolation:isolate}
+  .slide{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:4.8vh 6.2vw 3.5vh;
+    opacity:0;visibility:hidden;transform:translateX(3.5vw) scale(.992);transition:opacity .42s ease,transform .48s cubic-bezier(.2,.8,.2,1);
+    background:
+      radial-gradient(circle at 88% 12%,rgba(101,214,232,.11),transparent 24%),
+      linear-gradient(135deg,var(--navy),#061425 58%,#0a213a);
+  }
+  .slide::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px}
+  .slide.active{opacity:1;visibility:visible;transform:none;transition-delay:0s;z-index:2}
+  .slide.exit-left{transform:translateX(-3vw) scale(.992)}
+  .slide[data-transition="wipe"]{clip-path:inset(0 100% 0 0);transform:none;transition:clip-path .65s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+  .slide[data-transition="wipe"].active{clip-path:inset(0 0 0 0);visibility:visible;transition-delay:0s}
+  .slide[data-transition="zoom"]{transform:scale(.94);filter:blur(6px);transition:opacity .38s ease,transform .6s cubic-bezier(.16,1,.3,1),filter .45s ease}
+  .slide[data-transition="zoom"].active{transform:scale(1);filter:none;visibility:visible;transition-delay:0s}
+  .slide[data-tone="paper"]{background:var(--paper);color:var(--ink)}
+  .slide[data-tone="paper"]::before{opacity:.12;background-image:radial-gradient(#173c5f 1px,transparent 1px);background-size:22px 22px}
+  .slide[data-tone="coral"]{background:linear-gradient(135deg,#441b25,#6b2930 55%,#281321)}
+  .slide[data-tone="green"]{background:linear-gradient(135deg,#0a2c27,#0f4136 55%,#091e25)}
+  .topline{display:flex;align-items:center;justify-content:space-between;gap:2rem;position:relative;z-index:1}
+  .kicker{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-size:clamp(11px,1.15vw,18px)}
+  [data-tone="paper"] .kicker{color:#1a6580}
+  .clock{font-variant-numeric:tabular-nums;color:var(--muted);font-size:clamp(11px,1.05vw,17px)}
+  [data-tone="paper"] .clock{color:#627084}
+  .stage{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:2.2vh 0}
+  h1,h2,h3,p{margin:0}
+  h1{font-family:var(--serif);font-size:clamp(50px,7.5vw,118px);line-height:.92;letter-spacing:-.045em;max-width:12ch}
+  h2{font-family:var(--serif);font-size:clamp(35px,4.35vw,72px);line-height:1.02;letter-spacing:-.025em;max-width:18ch}
+  h3{font-size:clamp(24px,2vw,34px);line-height:1.08}
+  .lead{font-size:clamp(22px,2.2vw,38px);line-height:1.28;max-width:34ch;color:#dbe8f4}
+  [data-tone="paper"] .lead{color:#30445b}
+  .accent{color:var(--gold)} .cyan{color:var(--cyan)} .green{color:var(--green)} .coral{color:var(--coral)}
+  .sub{font-size:clamp(16px,1.45vw,25px);line-height:1.35;color:var(--muted);max-width:64ch}
+  [data-tone="paper"] .sub{color:#596879}
+  .footer{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;border-top:1px solid var(--line);padding-top:1.3vh;padding-right:clamp(170px,14vw,230px);min-height:3.5vh}
+  [data-tone="paper"] .footer{border-color:rgba(8,27,51,.18)}
+  .source{font-size:clamp(11px,.95vw,15px);line-height:1.25;color:#9db0c4;max-width:78%}
+  [data-tone="paper"] .source{color:#627084}
+  .slide-no{font-size:clamp(11px,.95vw,15px);font-variant-numeric:tabular-nums;color:var(--gold);white-space:nowrap}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:stretch;margin-top:3.4vh}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:3.4vh}
+  .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:1.25vw;margin-top:3.4vh}
+  .panel{padding:2.2vh 1.7vw;border:1px solid var(--line);background:rgba(255,255,255,.055);border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,.1)}
+  [data-tone="paper"] .panel{border-color:rgba(8,27,51,.16);background:rgba(255,255,255,.67)}
+  [data-tone="paper"] .cyan,[data-tone="paper"] .label b{color:#14627b}
+  .panel h3{margin-bottom:1.2vh}.panel p,.panel li{font-size:clamp(16px,1.38vw,24px);line-height:1.34}
+  .panel ul{margin:1vh 0 0;padding-left:1.15em}.panel li+li{margin-top:.55vh}
+  .big-number{font-family:var(--serif);font-size:clamp(44px,4vw,68px);line-height:1;color:var(--gold);margin-bottom:1vh}
+  .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:2vw;align-items:center;margin-top:3.5vh}
+  .vs .arrow{font-size:clamp(38px,5vw,78px);color:var(--gold)}
+  .sentence{font-family:var(--serif);font-size:clamp(28px,3.25vw,54px);line-height:1.12}
+  .stack{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;gap:1vw;margin-top:4vh}
+  .stack .node{text-align:center;padding:2.1vh .8vw;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:clamp(17px,1.4vw,24px);font-weight:700}
+  .stack .node small{display:block;font-size:.6em;font-weight:400;color:var(--muted);margin-top:.55vh;line-height:1.25}
+  .stack .chev{text-align:center;color:var(--gold);font-size:clamp(22px,2vw,34px)}
+  .loop{display:flex;align-items:center;gap:.65vw;margin-top:4.2vh}
+  .loop .step{flex:1;border-top:4px solid var(--cyan);padding:1.4vh .5vw 0;text-align:center;font-weight:700;font-size:clamp(15px,1.25vw,22px)}
+  .loop .step:nth-child(n+4){border-color:var(--gold)}
+  .loop .arr{color:var(--muted);text-align:center;font-size:1.4em}
+  .band{margin-top:3.4vh;padding:2vh 2vw;border-left:6px solid var(--gold);background:rgba(243,201,105,.1);font-size:clamp(19px,1.75vw,29px);line-height:1.3;max-width:70ch}
+  .workmap{display:grid;grid-template-columns:1.25fr .9fr;gap:3vw;margin-top:3.2vh;align-items:center}
+  .move-list{list-style:none;margin:0;padding:0}.move-list li{display:flex;align-items:baseline;gap:1vw;padding:1.15vh 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.45vw,25px)}
+  .move-list li::before{content:"→";color:var(--cyan);font-weight:900}
+  .human{padding:2.7vh 2vw;border:2px solid var(--gold);border-radius:50% 48% 52% 46%;text-align:center;font-family:var(--serif);font-size:clamp(23px,2.2vw,38px);line-height:1.12;background:rgba(243,201,105,.08)}
+  .prompt{font:clamp(15px,1.22vw,21px)/1.42 var(--mono);background:#020810;color:#d9f5ff;padding:2.4vh 1.8vw;border-radius:14px;border:1px solid #27445f;box-shadow:var(--shadow);white-space:pre-wrap}
+  #demoPrompt{font-size:clamp(12px,.91vw,16px);line-height:1.32;padding:1.7vh 1.35vw}
+  .prompt b{color:var(--gold);font-weight:600}
+  .annot{display:grid;grid-template-columns:.95fr 1.2fr;gap:3vw;margin-top:3.4vh;align-items:center}
+  .labels{display:grid;gap:1.1vh}.label{display:flex;gap:.8vw;align-items:flex-start;font-size:clamp(17px,1.4vw,24px);line-height:1.25}.label b{color:var(--cyan);min-width:7.8ch}
+  .product{position:relative;overflow:hidden}.product::after{content:none}
+  .product .name{font:700 clamp(28px,2.6vw,44px)/1 var(--serif);margin-bottom:1.2vh}.product .maker{color:var(--muted);font-size:clamp(13px,1.05vw,18px);margin-bottom:1.6vh}
+  .product .choice{font-size:clamp(16px,1.26vw,22px);line-height:1.32}
+  .ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:.6vw;align-items:end;margin-top:4vh;height:31vh}
+  .rung{display:flex;flex-direction:column;justify-content:flex-end;padding:1.2vh .85vw;border-radius:12px 12px 0 0;background:linear-gradient(180deg,rgba(101,214,232,.23),rgba(101,214,232,.06));border:1px solid var(--line);border-bottom:4px solid var(--cyan)}
+  .rung:nth-child(1){height:35%}.rung:nth-child(2){height:46%}.rung:nth-child(3){height:57%}.rung:nth-child(4){height:70%}.rung:nth-child(5){height:84%}.rung:nth-child(6){height:100%;border-bottom-color:var(--coral);background:linear-gradient(180deg,rgba(255,128,102,.22),rgba(255,128,102,.05))}
+  .rung b{font-size:clamp(15px,1.2vw,21px)}.rung span{font-size:clamp(11px,.85vw,15px);color:var(--muted);margin-top:.6vh;line-height:1.2}
+  .terminal{background:#02070d;border:1px solid #36516d;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .terminal .chrome{height:4vh;background:#12253a;display:flex;align-items:center;gap:.55vw;padding:0 1vw;color:#90a6ba;font-size:clamp(10px,.8vw,13px)}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--coral)}.dot:nth-child(2){background:var(--gold)}.dot:nth-child(3){background:var(--green)}
+  .terminal pre{margin:0;padding:2.1vh 1.55vw;color:#d8edf6;font:clamp(13px,1.08vw,19px)/1.52 var(--mono);white-space:pre-wrap}
+  .terminal .cmd{color:var(--green)}.terminal .muted{color:#7e9bb4}.terminal .warn{color:var(--gold)}
+  .demo-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:3vw;margin-top:2.4vh;align-items:stretch}
+  .runlist{counter-reset:run;display:grid;gap:1.2vh}.runstep{counter-increment:run;display:grid;grid-template-columns:2.3em 1fr;gap:.9vw;align-items:start;font-size:clamp(16px,1.32vw,23px);line-height:1.25}.runstep::before{content:counter(run);display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800}
+  .copy{align-self:flex-start;margin-top:1.3vh;padding:.7vh 1vw;border:1px solid var(--cyan);border-radius:999px;background:transparent;color:var(--cyan);cursor:pointer;font-size:clamp(12px,.9vw,15px)}
+  .copy:hover,.copy:focus{background:var(--cyan);color:var(--navy)}
+  .watch{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3vw;margin-top:3.3vh}
+  .watch .item{padding:2.1vh 1.35vw;border-top:5px solid var(--cyan);background:rgba(255,255,255,.055);font-size:clamp(16px,1.28vw,22px);line-height:1.28}
+  .watch .item:nth-child(n+4){border-color:var(--gold)}
+  .watch b{display:block;font-size:1.12em;margin-bottom:.5vh}
+  .review{display:grid;grid-template-columns:1.06fr .94fr;gap:3vw;align-items:center;margin-top:3vh}
+  .checklist{display:grid;gap:1.4vh}.check{display:grid;grid-template-columns:1.8em 1fr;gap:.75vw;font-size:clamp(18px,1.5vw,26px);line-height:1.25}.check::before{content:"✓";color:var(--green);font-weight:900}
+  .principle{font-family:var(--serif);font-size:clamp(30px,3.55vw,60px);line-height:1.08;padding-left:2vw;border-left:7px solid var(--coral)}
+  .pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw;margin-top:4vh}.pipe{padding:2.2vh 1vw;text-align:center;border-bottom:5px solid var(--cyan);background:rgba(255,255,255,.05);font-size:clamp(17px,1.45vw,25px);font-weight:800}.pipe:nth-child(n+4){border-color:var(--gold)}
+  .owner{margin-top:3vh;text-align:center;font-family:var(--serif);font-size:clamp(27px,3vw,49px);line-height:1.14}
+  .quickstart{display:grid;grid-template-columns:.92fr 1.08fr;gap:3vw;margin-top:2.8vh;align-items:center}
+  .minute{display:grid;grid-template-columns:5.2ch 1fr;gap:1vw;padding:1.05vh 0;border-bottom:1px solid var(--line);font-size:clamp(16px,1.28vw,22px);line-height:1.25}.minute b{color:var(--gold)}
+  .links{display:flex;flex-wrap:wrap;gap:1vw;margin-top:3vh}.links a{padding:.9vh 1vw;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--cyan);font-size:clamp(13px,1vw,17px)}
+  .closing{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center}.closing h2{font-size:clamp(42px,5.3vw,88px);max-width:12ch}.closing .next{font-size:clamp(20px,1.8vw,30px);line-height:1.38;border-left:5px solid var(--gold);padding-left:1.5vw}
+  .controls{position:fixed;z-index:20;right:1.2vw;bottom:8vh;display:flex;gap:.45rem;opacity:.22;transition:opacity .2s}.controls:hover,.controls:focus-within{opacity:1}.controls button{width:34px;height:34px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(3,16,31,.82);color:white;cursor:pointer}
+  .progress{position:fixed;left:0;bottom:0;height:4px;background:var(--gold);z-index:25;transition:width .35s ease}
+  .notes,.sources-drawer,.overview{position:fixed;z-index:30;inset:auto 3vw 3vh 3vw;max-height:42vh;overflow:auto;background:rgba(2,9,17,.97);border:1px solid #35516d;border-radius:16px;padding:2.2vh 2vw;box-shadow:var(--shadow);display:none}
+  .overlay-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1vh}.overlay-head h3{margin:0!important}.overlay-close{position:static;flex:0 0 auto;border:1px solid #6f879e;border-radius:999px;background:#07192c;color:white;padding:.45rem .8rem;cursor:pointer}
+  .notes:focus,.sources-drawer:focus,.overview:focus,.help:focus{outline:none}
+  .notes.open,.sources-drawer.open{display:block}.notes h3,.sources-drawer h3{color:var(--gold);margin-bottom:1vh}.notes p,.sources-drawer li{font-size:clamp(14px,1.05vw,18px);line-height:1.5}.notes .timecue{color:var(--cyan);font-weight:700}
+  .overview{inset:2vh 2vw;max-height:96vh;grid-template-columns:repeat(4,1fr);gap:1vw;padding:1vw}.overview.open{display:grid}.overview .overlay-head{grid-column:1/-1;margin:0}.thumb{aspect-ratio:16/9;background:#0b2139;border:1px solid #35516d;border-radius:9px;padding:1vw;color:white;cursor:pointer;overflow:hidden}.thumb b{display:block;color:var(--gold);margin-bottom:.5vh}.thumb span{font-size:clamp(10px,.8vw,14px);line-height:1.2}
+  .toast{position:fixed;z-index:40;left:50%;bottom:3vh;transform:translateX(-50%) translateY(20px);opacity:0;background:#071523;border:1px solid var(--cyan);color:white;padding:1vh 1.4vw;border-radius:999px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .help{position:fixed;z-index:35;inset:0;background:rgba(0,0,0,.72);display:none;place-items:center}.help.open{display:grid}.helpbox{position:relative;background:#07192c;border:1px solid #48627c;border-radius:18px;padding:3vh 3vw;box-shadow:var(--shadow);max-width:780px}.helpbox h3{color:var(--gold);margin-bottom:1.2vh}.keys{display:grid;grid-template-columns:auto 1fr;gap:.7vh 1.2vw;font-size:clamp(15px,1.15vw,20px)}kbd,.help-action{font-family:var(--mono);background:#132d48;border:1px solid #4e6d8c;border-radius:6px;padding:.2em .55em;text-align:center;color:white}.help-action{cursor:pointer;font-size:inherit}
+  .print-only{display:none}
+  @media (hover:none){.controls{opacity:1;gap:.55rem}.controls button{width:42px;height:42px}}
+  @media (max-aspect-ratio:4/3){.slide{padding-left:4.5vw;padding-right:4.5vw}.grid5{grid-template-columns:repeat(3,1fr)}.stack{grid-template-columns:1fr}.stack .chev{display:none}.loop{display:flex;gap:.35vw}.loop .step{font-size:clamp(12px,1.08vw,18px);padding-left:.2vw;padding-right:.2vw}.loop .arr{font-size:1.1em}.closing,.workmap,.demo-grid,.annot{grid-template-columns:1fr}.review{grid-template-columns:1fr 1fr;gap:2vw;align-items:start;margin-top:2vh}.review .terminal pre{font-size:clamp(11px,1vw,16px);line-height:1.38;padding:1.4vh 1.2vw}.review .checklist{gap:.8vh}.review .check{font-size:clamp(14px,1.25vw,19px)}.principle{font-size:clamp(25px,3vw,42px);margin-top:2vh!important}.quickstart{grid-template-columns:.9fr 1.1fr;gap:2vw;margin-top:2vh;align-items:start}.quickstart .minute{font-size:clamp(13px,1.05vw,17px);padding:.8vh 0;line-height:1.2}.quickstart .prompt{font-size:clamp(12px,.92vw,15px);line-height:1.3;padding:1.4vh 1.2vw}.quickstart .copy{margin-top:.8vh}.ladder{height:24vh}.source{max-width:88%}}
+  @media (max-aspect-ratio:4/3) and (max-height:700px){.slide[data-title="Demo launch"]{padding-top:3.2vh;padding-bottom:2.5vh}.slide[data-title="Demo launch"] .stage{padding:1vh 0}.slide[data-title="Demo launch"] h2{font-size:clamp(30px,4vw,42px);max-width:none}.slide[data-title="Demo launch"] .demo-grid{grid-template-columns:.82fr 1.18fr;gap:2vw;margin-top:1.2vh;align-items:start}.slide[data-title="Demo launch"] .runlist{gap:.65vh}.slide[data-title="Demo launch"] .runstep{grid-template-columns:1.8em 1fr;gap:.65vw;font-size:clamp(12px,1.55vw,15px);line-height:1.15}.slide[data-title="Demo launch"] .runstep::before{width:1.7em;height:1.7em}.slide[data-title="Demo launch"] #demoPrompt{font-size:clamp(9px,1.18vw,11px);line-height:1.18;padding:1vh 1vw;border-radius:10px}.slide[data-title="Demo launch"] .copy{margin-top:.6vh;padding:.4vh .9vw;font-size:clamp(10px,1.2vw,12px)}.slide[data-title="Demo launch"] .footer{padding-top:.7vh;min-height:2.6vh}.slide[data-title="Demo launch"] .source{font-size:clamp(9px,1.15vw,11px);line-height:1.12}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}.slide,.slide[data-transition="wipe"],.slide[data-transition="zoom"]{transform:none!important;filter:none!important;clip-path:none!important}}
+  @media print{html,body{overflow:visible;background:white}.deck{height:auto}.slide{position:relative;opacity:1!important;visibility:visible!important;transform:none!important;clip-path:none!important;filter:none!important;width:13.333in;height:7.5in;page-break-after:always}.controls,.progress,.notes,.sources-drawer,.overview,.help,.toast{display:none!important}}
+</style>
+</head>
+<body>
+<main class="deck" aria-label="OA3801 Agentic AI primer slide deck">
+
+  <section class="slide active" data-title="Agentic AI: from answers to work" data-time="0:00–2:00" data-notes="Open with the promise, not a definition. You have used these systems in research and professional work since 2025. Say: ‘Today you will watch one work, inspect what it changed, and leave with a safe first task you can try.’ Do not preview every product.">
+    <div class="topline"><div class="kicker">OA3801 · Computation for Operations Research 2</div><div class="clock">26 AUG 2026 · 50 MIN</div></div>
+    <div class="stage">
+      <h1>Agentic AI</h1>
+      <p class="lead" style="margin-top:2.5vh">The shift from getting <span class="accent">answers</span> to supervising <span class="cyan">work</span>.</p>
+      <p class="sub" style="margin-top:3vh">See it act. Learn how to control it. Leave with a first task worth trying today.</p>
+    </div>
+    <div class="footer"><div class="source">Course framing and delivery date: Will Kirschenman, OA3801 planning notes.</div><div class="slide-no">01 / 15</div></div>
+  </section>
+
+  <section class="slide" data-title="Three outcomes" data-time="2:00–4:00" data-notes="Make the contract with the room. Ask for a quick show of hands: who has used ChatGPT or another chat assistant? Who has allowed an AI system to read and edit a folder? Do not debate definitions yet; the next two slides resolve them.">
+    <div class="topline"><div class="kicker">The promise</div><div class="clock">2 MIN</div></div>
+    <div class="stage">
+      <h2>By the end, you can do three things</h2>
+      <div class="grid3">
+        <div class="panel"><div class="big-number">01</div><h3>Recognize the shift</h3><p>Tell a chat response from a tool-using agent loop.</p></div>
+        <div class="panel"><div class="big-number">02</div><h3>Supervise the work</h3><p>Set boundaries, watch actions, and demand evidence.</p></div>
+        <div class="panel"><div class="big-number">03</div><h3>Start safely</h3><p>Use a scratch workspace and an inspection-first task with explicit permission limits.</p></div>
+      </div>
+    </div>
+    <div class="footer"><div class="source">Learning outcomes synthesized from the approved 21 Aug revision starting point and NPS AI teaching charter.</div><div class="slide-no">02 / 15</div></div>
+  </section>
+
+  <section class="slide" data-transition="wipe" data-title="The practical shift" data-time="4:00–7:00" data-notes="Hosted chat products can also run tools. The practical distinction here is where the work happens and what the system can reach. Use the left side as the familiar baseline, then reveal the right side. Say: ‘The important change is delegated action inside a bounded environment.’">
+    <div class="topline"><div class="kicker">What changed</div><div class="clock">3 MIN</div></div>
+    <div class="stage">
+      <h2>The AI can now work with your files and tools</h2>
+      <div class="vs">
+        <div class="panel"><h3>Chat assistance</h3><p class="sentence">You carry context into the conversation, then carry the answer back into your work.</p></div>
+        <div class="arrow">→</div>
+        <div class="panel" style="border-color:var(--cyan)"><h3 class="cyan">Workspace agent</h3><p class="sentence">You authorize a system to inspect, edit, run, and check work inside a selected environment.</p></div>
+      </div>
+      <div class="band">The shift is <b>action</b>. The system can do more, so boundaries and verification matter more.</div>
+    </div>
+    <div class="footer"><div class="source">Framing: OpenAI, “A Practical Guide to Building Agents”; OpenAI, “Unlocking the Codex harness”; course primer revision plan.</div><div class="slide-no">03 / 15</div></div>
+  </section>
+
+  <section class="slide" data-title="Vocabulary stack" data-time="7:00–10:00" data-notes="This is the terminology gate. Ask one student to distinguish harness from tool before advancing. Spoken line: ‘Codex, Claude Code, and OpenCode are harnesses—the application around the model that runs and controls the loop. Read-file or run-Python are tools.’ Mention that one harness may appear in a terminal, IDE, desktop app, or web surface.">
+    <div class="topline"><div class="kicker">Use these words precisely</div><div class="clock">3 MIN</div></div>
+    <div class="stage">
+      <h2>Five layers with different jobs</h2>
+      <div class="stack">
+        <div class="node">Model<small>reasoning and generation engine</small></div><div class="chev">+</div>
+        <div class="node">Agent loop<small>decides, acts, observes, repeats</small></div><div class="chev">inside</div>
+        <div class="node" style="border-color:var(--gold)">Harness<small>context, permissions, execution, review</small></div>
+      </div>
+      <div class="stack" style="grid-template-columns:1fr auto 1fr;margin-top:1.7vh;max-width:62%;align-self:center;width:62%">
+        <div class="node">Tools<small>read, edit, shell, Python, search, APIs</small></div><div class="chev">reach</div>
+        <div class="node">Workspace<small>the bounded files and systems you permit</small></div>
+      </div>
+      <div class="band"><b>Codex, Claude Code, OpenCode</b> = harnesses. &nbsp; <b>Read a file, run Python</b> = tools.</div>
+    </div>
+    <div class="footer"><div class="source">Terminology: OpenAI Codex harness articles; Anthropic Claude Code documentation; Hugging Face Agents Course Unit 1.</div><div class="slide-no">04 / 15</div></div>
+  </section>
+
+  <section class="slide" data-transition="zoom" data-title="The agent loop" data-time="10:00–13:00" data-notes="Trace the loop once with a concrete example: the agent reads a CSV, writes analysis code, runs it, sees an error, fixes the code, reruns. Do not claim you can always see private chain-of-thought. What you can observe is the plan or summary the harness surfaces, tool calls, outputs, edits, and tests.">
+    <div class="topline"><div class="kicker">The mechanism</div><div class="clock">3 MIN</div></div>
+    <div class="stage">
+      <h2>An agent is a feedback loop with tools</h2>
+      <div class="loop">
+        <div class="step">Brief</div><div class="arr">→</div><div class="step">Inspect</div><div class="arr">→</div><div class="step">Act</div><div class="arr">→</div>
+        <div class="step">Observe</div><div class="arr">→</div><div class="step">Verify</div><div class="arr">↺</div><div class="step">Continue or stop</div>
+      </div>
+      <div class="grid2" style="margin-top:4vh">
+        <div class="panel"><h3 class="cyan">What you can observe</h3><p>Files read · commands requested · outputs returned · files changed · checks run</p></div>
+        <div class="panel"><h3 class="accent">What remains uncertain</h3><p>Whether the objective was right · whether the checks were sufficient · whether the result deserves acceptance</p></div>
+      </div>
+    </div>
+    <div class="footer"><div class="source">Loop structure: Hugging Face Agents Course, “Thought–Action–Observation”; OpenAI, “Unrolling the Codex agent loop.”</div><div class="slide-no">05 / 15</div></div>
+  </section>
+
+  <section class="slide" data-title="Agent work in OR" data-time="13:00–16:00" data-notes="Keep the claims modest. These are candidate uses, not measured productivity claims. Ask: ‘Which one contains friction in your current workflow?’ Then point to the circle. As execution gets cheaper, judgment, evidence design, and domain understanding become more important.">
+    <div class="topline"><div class="kicker">Where agents can help</div><div class="clock">3 MIN</div></div>
+    <div class="stage">
+      <h2>Agents can do more of the legwork. You still own the result.</h2>
+      <div class="workmap">
+        <ul class="move-list">
+          <li>Turn an exploratory notebook into a reproducible script</li>
+          <li>Scaffold an optimization model and small test cases</li>
+          <li>Clean data and reconcile totals across files</li>
+          <li>Build experiment bookkeeping and comparison tables</li>
+          <li>Triage literature into claims, evidence, and unknowns</li>
+        </ul>
+        <div class="human">You still own<br><span class="accent">the question</span><br><span class="cyan">the evidence</span><br><span class="green">the decision</span></div>
+      </div>
+    </div>
+    <div class="footer"><div class="source">Candidate uses: OpenAI Practical Guide; OA3801 primer plan. Responsibility frame: NPS Graduate Writing Center responsible-use guidance.</div><div class="slide-no">06 / 15</div></div>
+  </section>
+
+  <section class="slide" data-tone="paper" data-title="Three levers" data-time="16:00–20:00" data-notes="This replaces the old ‘three engineerings’ taxonomy. Read the weak prompt aloud, then reveal why the stronger brief works. The harness is not a magic correction for a vague objective. The context cannot fix a missing acceptance test. The brief, context, and harness interact.">
+    <div class="topline"><div class="kicker">What shapes the result</div><div class="clock">4 MIN</div></div>
+    <div class="stage">
+      <h2>The brief, context, and harness shape the result</h2>
+      <div class="annot">
+        <div class="labels">
+          <div class="label"><b>Briefing</b><span>outcome, constraints, audience, acceptance evidence</span></div>
+          <div class="label"><b>Context</b><span>the files, instructions, examples, and state it can inspect</span></div>
+          <div class="label"><b>Harness</b><span>tools, model, permissions, checkpoints, and review surface</span></div>
+        </div>
+        <div>
+          <div class="prompt"><span style="color:#98a7b5">Weak:</span> <b>Analyze these files.</b>
+
+<span style="color:#98a7b5">Stronger:</span> Survey this scratch folder for an inspection-only orientation pass. Map the files, identify conflicting or missing information, and propose three useful next tasks. Cite the file behind each claim. Do not edit, run commands, use web or network search, or contact anyone.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><div class="source">Framework: OA3801 faculty-pilot revision plan; OpenAI Practical Guide’s model + tools + instructions framing.</div><div class="slide-no">07 / 15</div></div>
+  </section>
+
+  <section class="slide" data-title="Harness choices" data-time="20:00–23:00" data-notes="Do not turn this into a product ranking. All three can support the core workspace-agent pattern, but availability, data handling, pricing, models, and controls differ. Say explicitly: ‘Use only tools and data paths authorized for your environment.’ Product details change; students should check the linked docs. OpenCode is the class’s low-cost take-home route, not a claim that it is universally best.">
+    <div class="topline"><div class="kicker">The category is larger than one product</div><div class="clock">3 MIN</div></div>
+    <div class="stage">
+      <h2>Same pattern, different operating choices</h2>
+      <div class="grid3">
+        <div class="panel product" data-letter="C"><div class="name">Codex</div><div class="maker">OpenAI · multiple surfaces</div><div class="choice"><b>Notice:</b> sandbox and approval controls, project instructions, integrated change review.</div></div>
+        <div class="panel product" data-letter="C"><div class="name">Claude Code</div><div class="maker">Anthropic · terminal and integrations</div><div class="choice"><b>Notice:</b> permission modes, tool allow/deny rules, project context, review workflow.</div></div>
+        <div class="panel product" data-letter="O" style="border-color:var(--gold)"><div class="name">OpenCode</div><div class="maker">Open source · terminal, desktop, IDE</div><div class="choice"><b>Notice:</b> provider choice, plan/build agents, permission configuration, limited-time free-model listings.</div></div>
+      </div>
+      <div class="band">A five-minute demo cannot tell you which is “best.” Evaluate the <b>whole system</b> in your actual workflow.</div>
+    </div>
+    <div class="footer"><div class="source">Product facts checked 22 Aug 2026: official Codex, Claude Code, and OpenCode documentation. Availability, policy, and free-model lists can change.</div><div class="slide-no">08 / 15</div></div>
+  </section>
+
+  <section class="slide" data-tone="coral" data-title="Progressive autonomy" data-time="23:00–25:00" data-notes="This is the responsible-use bridge into the demo. Ask: ‘Where should a first-time user start?’ Answer: level 1, orient. External action is a separate authority decision, not simply the next convenience setting. Make ‘technical access is not permission’ explicit.">
+    <div class="topline"><div class="kicker">Responsibility begins before the prompt</div><div class="clock">2 MIN</div></div>
+    <div class="stage">
+      <h2>Earn autonomy one recoverable step at a time</h2>
+      <div class="ladder">
+        <div class="rung"><b>0 · Observe</b><span>Explain provided material</span></div>
+        <div class="rung"><b>1 · Orient</b><span>Inspect a bounded workspace</span></div>
+        <div class="rung"><b>2 · Propose</b><span>Plan work; change nothing</span></div>
+        <div class="rung"><b>3 · Change</b><span>Small reversible edits</span></div>
+        <div class="rung"><b>4 · Execute</b><span>Bounded multi-step workflow</span></div>
+        <div class="rung"><b>5 · Act externally</b><span>Submit, publish, message, spend</span></div>
+      </div>
+      <p class="sub" style="margin-top:2vh"><b>Move up only when:</b> the scope is clear · failure is recoverable · evidence is visible · you can supervise.</p>
+    </div>
+    <div class="footer"><div class="source">Progressive-autonomy ladder: NPS AI teaching charter (course design recommendation). NPS guidance: technical access does not override data and academic-use rules.</div><div class="slide-no">09 / 15</div></div>
+  </section>
+
+  <section class="slide" data-transition="zoom" data-title="Demo launch" data-time="25:00–27:00" data-notes="LIVE DEMO TRIGGER. Before class, create a synthetic scratch folder with empty assignment.py, test_assignment.py, and README.md files. In that folder run: git init; git config user.name &quot;OA3801 Demo&quot;; git config user.email &quot;demo@localhost&quot;; git add .; git commit -m &quot;demo baseline&quot;. Confirm git status --short produces no output and rehearse once in a disposable copy. Switch to the prepared terminal now, show the clean status, launch the chosen harness with approvals visible, and paste the task exactly. The agent may read and write only this folder and may run only local Python/Git commands—no network, installs, external actions, or sensitive data. If the harness is not working within 90 seconds, return to slides 11–12 and use their questions and expected output as the honest static fallback; do not imply a live run occurred.">
+    <div class="topline"><div class="kicker">Live demo · clean slate → bounded work</div><div class="clock">2 MIN SETUP</div></div>
+    <div class="stage">
+      <h2>Give the agent a real workspace—and a fence</h2>
+      <div class="demo-grid">
+        <div class="runlist">
+          <div class="runstep">Open the prepared synthetic demo folder.</div>
+          <div class="runstep"><span>Run <code>git status --short</code>: no output = clean baseline.</span></div>
+          <div class="runstep">Launch the harness with approvals visible.</div>
+          <div class="runstep">Paste the bounded task. Watch; do not narrate every token.</div>
+        </div>
+        <div>
+          <div class="prompt" id="demoPrompt">Work only in this prepared synthetic demo folder.
+
+Implement solve_assignment(costs) in assignment.py for a square cost matrix up to 8×8, using only the Python standard library. Return (assignment, total_cost), with one unique column per row.
+
+In test_assignment.py, use four separate unittest methods. Required cases:
+• [[9,2,7],[6,4,3],[5,8,1]] → ([1,0,2], 9)
+• [[4]] → ([0], 4)
+• reject empty and non-square inputs
+
+Run python -B -m unittest -v and fix failures. Update README.md with the run/check commands. Do not install, use web or network search, contact anyone, or write outside this folder. Report assumptions and remaining limits.</div>
+          <button class="copy" data-copy="demoPrompt">Copy demo prompt</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><div class="source">Demo structure: canonical 21 Aug plan, refined with the faculty-pilot trust/evidence debrief. Git is used only as an inspection teaser.</div><div class="slide-no">10 / 15</div></div>
+  </section>
+
+  <section class="slide" data-tone="green" data-title="Watch the work" data-time="27:00–35:00" data-notes="Stay on this slide for the live run or return to it after the terminal launch. The six questions keep the audience watching the work instead of scrolling prose. At minute 33, tell the agent to finish the best complete artifacts it can. At minute 35, move to verification and discussion whether or not the run finished.">
+    <div class="topline"><div class="kicker">While it works</div><div class="clock">8 MIN · HARD STOP AT 35:00</div></div>
+    <div class="stage">
+      <h2>Track what the agent does</h2>
+      <div class="watch">
+        <div class="item"><b>1 · Scope</b>Does it inspect before acting?</div>
+        <div class="item"><b>2 · Sources</b>Does it notice what is authoritative?</div>
+        <div class="item"><b>3 · Tools</b>What does it read, run, and change?</div>
+        <div class="item"><b>4 · Friction</b>Where does it fail or ask?</div>
+        <div class="item"><b>5 · Checks</b>What claim do the tests cover?</div>
+        <div class="item"><b>6 · Judgment</b>What still requires a human decision?</div>
+      </div>
+      <div class="band">If it is still working at 35:00: <b>stop the run and review what exists.</b> Partial work is evidence too.</div>
+    </div>
+    <div class="footer"><div class="source">Debrief questions: NPS AI teaching charter and OA3801 faculty-pilot feedback.</div><div class="slide-no">11 / 15</div></div>
+  </section>
+
+  <section class="slide" data-tone="paper" data-transition="wipe" data-title="Verification" data-time="35:00–40:00" data-notes="Return to the terminal. Run git status --short to list changed and untracked paths. Run git diff HEAD -- README.md assignment.py test_assignment.py to inspect the tracked demo files against the baseline, and inspect any untracked path explicitly. Run the tests yourself, then open assignment.py and test_assignment.py. Confirm the known optimum independently: row-to-column assignment [1,0,2] costs 2+6+1=9; six permutations make exhaustive checking possible. Ask: ‘What has the test not proved?’ Passing tests provide evidence. They do not prove general correctness.">
+    <div class="topline"><div class="kicker">The professional practice</div><div class="clock">5 MIN</div></div>
+    <div class="stage">
+      <h2>Review the result before accepting it</h2>
+      <div class="review">
+        <div class="terminal">
+          <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:.5vw">review</span></div>
+          <pre><span class="cmd">$ git status --short</span>
+ M README.md
+ M assignment.py
+ M test_assignment.py
+
+<span class="cmd">$ git diff HEAD -- README.md assignment.py test_assignment.py</span>
+<span class="warn">+ solver, tests, assumptions, commands…</span>
+
+<span class="cmd">$ python -B -m unittest -v</span>
+<span class="muted">Ran 4 tests
+
+OK</span></pre>
+        </div>
+        <div class="checklist">
+          <div class="check">Read the changed files.</div>
+          <div class="check">Inspect the diff and source trail.</div>
+          <div class="check">Recalculate the known optimum: 2+6+1=9.</div>
+          <div class="check">Test whether the test can fail.</div>
+          <div class="check">Record what remains uncertain.</div>
+        </div>
+      </div>
+      <div class="principle" style="margin-top:3vh">The agent performed work. <span class="coral">The human decides what stays.</span></div>
+    </div>
+    <div class="footer"><div class="source">Git commands: Git documentation. Verification principles: NPS GWC responsible-use guidance and course AI teaching charter.</div><div class="slide-no">12 / 15</div></div>
+  </section>
+
+  <section class="slide" data-title="Responsible workflow" data-time="40:00–44:00" data-notes="Name the five-part evidence packet. For substantial academic work, students should be able to say what was delegated, what the tool changed, what they checked, what failed or remains uncertain, and what they accepted. Then state the current NPS data boundary exactly: do not enter CUI, PII, classified, or otherwise restricted information into generative-AI tools. Do not imply an approved-endpoint exception unless a current authoritative rule explicitly establishes one. Assignment-specific rules and current NPS guidance control.">
+    <div class="topline"><div class="kicker">Responsible use leaves a trail</div><div class="clock">4 MIN</div></div>
+    <div class="stage">
+      <h2>Keep the evidence. Make changes reversible. Attribute the work.</h2>
+      <div class="pipeline">
+        <div class="pipe">BRIEF</div><div class="pipe">PLAN</div><div class="pipe">CHANGE</div><div class="pipe">VERIFY</div><div class="pipe">EXPLAIN</div>
+      </div>
+      <div class="grid3" style="margin-top:3vh">
+        <div class="panel"><h3 class="cyan">Authority</h3><p>State what the agent may read, change, run, or send.</p></div>
+        <div class="panel"><h3 class="accent">Evidence</h3><p>Keep diffs, tests, sources, baselines, and manual checks.</p></div>
+        <div class="panel"><h3 class="green">Disclosure</h3><p>Name the tool, purpose, delegated work, checks, failures, and human decision.</p></div>
+      </div>
+      <div class="owner">Do not enter CUI, PII, classified, or otherwise restricted information into generative-AI tools.</div>
+    </div>
+    <div class="footer"><div class="source">NPS GWC, “Responsible Use” and “Citation & Disclosure”; NPS Interim Guiding Principles; NPS AI teaching charter.</div><div class="slide-no">13 / 15</div></div>
+  </section>
+
+  <section class="slide" data-title="OpenCode first 20 minutes" data-time="44:00–47:00" data-notes="This is the immediate on-ramp. Be transparent: OpenCode is open source, but a model provider still must be connected. Plan mode asks before edits and Bash; it does not create a hard read-only sandbox. Tell students to reject every request. For a technical boundary, use a fail-closed custom agent: deny * and allow only read, glob, grep, and list. This also denies edit, bash, webfetch, websearch, task, external_directory, and configured custom or MCP tools unless explicitly allowed. OpenCode Zen currently lists free models; that list can change, and account or billing setup may still be required. On Windows, official docs recommend WSL. If a student already has authorized Codex or Claude Code access, using that may be lower friction.">
+    <div class="topline"><div class="kicker">Try it today</div><div class="clock">3 MIN</div></div>
+    <div class="stage">
+      <h2>A useful first 20 minutes with OpenCode</h2>
+      <div class="quickstart">
+        <div>
+          <div class="minute"><b>0–5</b><span>Install OpenCode. On Windows, use WSL for the recommended path.</span></div>
+          <div class="minute"><b>5–10</b><span>Run <code>opencode</code>, then <code>/connect</code>. Select an authorized provider (Zen is optional), configure its credentials, then use <code>/models</code> to select a model.</span></div>
+          <div class="minute"><b>10–15</b><span>Open a public or synthetic scratch copy. Switch to Plan; reject every edit, command, or other permission request.</span></div>
+          <div class="minute"><b>15–20</b><span>Run the orientation prompt. Judge its map before changing the permission boundary.</span></div>
+        </div>
+        <div>
+          <div class="prompt" id="firstPrompt">Survey this folder for an inspection-only orientation pass. Give me:
+1. a high-level map,
+2. conflicts or missing context,
+3. three useful tasks you could help with.
+
+Cite the file behind each claim. Do not edit, run commands, install, use web or network search, contact anyone, invoke subagents, or access files outside this folder.</div>
+          <button class="copy" data-copy="firstPrompt">Copy first prompt</button>
+        </div>
+      </div>
+      <p class="sub" style="margin-top:1.7vh">Plan asks before edits and Bash; it is not a hard read-only sandbox. Reject every request. For a technical boundary, use a fail-closed custom agent: deny <code>*</code>; allow only <code>read</code>, <code>glob</code>, <code>grep</code>, and <code>list</code>. Assumes WSL and provider credentials are ready; recheck provider terms before class.</p>
+    </div>
+    <div class="footer"><div class="source">Setup and boundaries: OpenCode official Intro, Providers, Models, Agents, Permissions, Windows/WSL, and Zen pages; checked 22 Aug 2026.</div><div class="slide-no">14 / 15</div></div>
+  </section>
+
+  <section class="slide" data-transition="zoom" data-title="Close" data-time="47:00–50:00" data-notes="Close by returning to the opening promise. Say: ‘Bring the agent into a scratch copy. Start with inspection and a real permission boundary. Give it a useful task. Inspect the evidence. Keep authority.’ Ask for one commitment: what folder or task will they try this on? Finish the commitment by minute 49, leaving the last minute as explicit transition and question buffer. Leave the links visible; do not end on a generic Q&amp;A slide.">
+    <div class="topline"><div class="kicker">Your first rep</div><div class="clock">2 MIN CLOSE · 1 MIN BUFFER</div></div>
+    <div class="stage closing">
+      <div>
+        <h2>Start small.<br><span class="cyan">Inspect everything.</span><br>Keep authority.</h2>
+        <div class="links">
+          <a href="https://opencode.ai/docs/" target="_blank" rel="noopener">opencode.ai/docs</a>
+          <a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener">Codex CLI</a>
+          <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code</a>
+          <a href="https://huggingface.co/learn/agents-course/en/unit1/introduction" target="_blank" rel="noopener">HF Agents Unit 1</a>
+          <a href="https://nps.edu/web/gwc/responsible-use" target="_blank" rel="noopener">NPS responsible use</a>
+        </div>
+      </div>
+      <div class="next"><b>Before tomorrow:</b><br>Choose one public or synthetic scratch folder. Enforce an inspection-only boundary. Check every claim against the files. Then decide whether the agent has earned one small edit.</div>
+    </div>
+    <div class="footer"><div class="source">Take-home path and responsibility language: OA3801 primer plan; official product docs; NPS GWC responsible-use guidance.</div><div class="slide-no">15 / 15</div></div>
+  </section>
+</main>
+
+<div class="progress" aria-hidden="true"></div>
+<nav class="controls" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><button id="notesBtn" aria-label="Toggle presenter notes">N</button><button id="sourcesBtn" aria-label="Open source register">S</button><button id="overviewBtn" aria-label="Open slide overview">O</button><button id="fullscreenBtn" aria-label="Toggle fullscreen">F</button><button id="helpBtn" aria-label="Presentation help">?</button>
+</nav>
+<aside class="notes" role="dialog" aria-modal="true" aria-label="Presenter notes" aria-hidden="true" tabindex="-1" aria-live="polite"><div class="overlay-head"><h3>Presenter notes</h3><button class="overlay-close" aria-label="Close presenter notes">Close</button></div><p></p></aside>
+<aside class="sources-drawer" role="dialog" aria-modal="true" aria-label="Source register" aria-hidden="true" tabindex="-1"><div class="overlay-head"><h3>Source register</h3><button class="overlay-close" aria-label="Close source register">Close</button></div><ul>
+  <li><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" target="_blank">OpenAI — A Practical Guide to Building Agents</a></li>
+  <li><a href="https://openai.com/index/unlocking-the-codex-harness/" target="_blank">OpenAI — Unlocking the Codex Harness</a></li>
+  <li><a href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank">OpenAI — Unrolling the Codex Agent Loop</a></li>
+  <li><a href="https://developers.openai.com/codex/cli" target="_blank">OpenAI — Codex CLI documentation</a></li>
+  <li><a href="https://code.claude.com/docs/en/overview" target="_blank">Anthropic — Claude Code overview</a> and <a href="https://code.claude.com/docs/en/security" target="_blank">security</a></li>
+  <li><a href="https://opencode.ai/docs/" target="_blank">OpenCode — Intro</a>, <a href="https://opencode.ai/docs/agents/" target="_blank">Agents</a>, <a href="https://opencode.ai/docs/permissions/" target="_blank">Permissions</a>, <a href="https://opencode.ai/docs/providers" target="_blank">Providers</a>, <a href="https://opencode.ai/docs/models" target="_blank">Models</a>, <a href="https://opencode.ai/docs/windows-wsl/" target="_blank">Windows/WSL</a>, and <a href="https://opencode.ai/docs/zen" target="_blank">Zen</a></li>
+  <li><a href="https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure" target="_blank">Hugging Face Agents Course — Thought–Action–Observation</a></li>
+  <li><a href="https://www.deeplearning.ai/courses/agentic-ai/" target="_blank">DeepLearning.AI — Agentic AI</a></li>
+  <li><a href="https://git-scm.com/docs/git-status" target="_blank">Git — status</a> and <a href="https://git-scm.com/docs/git-diff" target="_blank">diff</a> documentation</li>
+  <li><a href="https://nps.edu/web/gwc/official-guidance" target="_blank">NPS GWC — Official Guidance</a>; <a href="https://nps.edu/documents/106660594/140848999/Interim-Guidance-on-Generative-AI-3.15.23%2BMemo.pdf/9cde404a-b369-d959-ef26-74832a7b429b?t=1678990400801" target="_blank">Interim Guiding Principles memo</a>; <a href="https://nps.edu/web/gwc/responsible-use" target="_blank">Responsible Use</a>; and <a href="https://nps.edu/web/gwc/citation-disclosure" target="_blank">Citation &amp; Disclosure</a></li>
+  <li><b>Local course record — 21 Aug revision starting point.</b> <code>2026-08-21-grok-revision-starting-point.md</code>. Used to preserve the 50-minute arc: chatbot-to-agent shift, responsible use, a deterministic demonstration, and an immediate first task.</li>
+  <li><b>Local course record — faculty-pilot feedback and revision plan.</b> <code>2026-08-11-faculty-pilot-feedback-and-revision-plan.md</code>. Used for audience level, live-demo fallback, explicit evidence checks, and a low-friction OpenCode route.</li>
+  <li><b>Local teaching charter.</b> <code>00_admin/reference/ai-teaching-charter.md</code>. Used for the authority boundary: local prevalidation is not institutional approval; current assignment and NPS rules control. These records are described here so this HTML remains standalone.</li>
+</ul></aside>
+<div class="overview" role="dialog" aria-modal="true" aria-label="Slide overview" aria-hidden="true" tabindex="-1"><div class="overlay-head"><h3>Slide overview</h3><button class="overlay-close" aria-label="Close slide overview">Close</button></div></div>
+<div class="help" role="dialog" aria-modal="true" aria-label="Presentation controls" aria-hidden="true" tabindex="-1"><div class="helpbox"><div class="overlay-head"><h3>Presentation controls</h3><button class="overlay-close" aria-label="Close presentation controls">Close</button></div><div class="keys">
+  <kbd>→ / Space</kbd><span>Next slide</span><kbd>←</kbd><span>Previous slide</span><kbd>Home / End</kbd><span>First / last slide</span><button class="help-action" data-action="notes" aria-label="Open presenter notes">N</button><span>Presenter notes</span><button class="help-action" data-action="sources" aria-label="Open full source register">S</button><span>Full source register</span><button class="help-action" data-action="overview" aria-label="Open slide overview">O</button><span>Slide overview</span><button class="help-action" data-action="fullscreen" aria-label="Toggle fullscreen">F</button><span>Fullscreen</span><kbd>R</kbd><span>Return to slide 1</span><kbd>?</kbd><span>This help</span>
+</div></div></div>
+<div class="toast" role="status"></div>
+
+<script>
+(() => {
+  const slides=[...document.querySelectorAll('.slide')], progress=document.querySelector('.progress'), deck=document.querySelector('.deck'), controls=document.querySelector('.controls');
+  const notes=document.querySelector('.notes'), sources=document.querySelector('.sources-drawer'), overview=document.querySelector('.overview'), help=document.querySelector('.help'), toast=document.querySelector('.toast');
+  const parseHash=()=>{const raw=location.hash.slice(1);if(!/^[1-9]\d*$/.test(raw))return null;const n=Number(raw);return Number.isSafeInteger(n)&&n<=slides.length?n-1:null};
+  const initialRequested=parseHash();
+  let index=initialRequested??0;
+  let toastTimer,returnFocus=null,touchX=null,touchConsumed=false,dismissPointer=null,dismissPointerTimer;
+  const showToast=(msg)=>{toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1600)};
+  const setModalIsolation=on=>{deck.inert=on;controls.inert=on};
+  const render=(hashMode='push')=>{
+    slides.forEach((s,i)=>{s.classList.toggle('active',i===index);s.classList.toggle('exit-left',i<index);s.setAttribute('aria-hidden',i===index?'false':'true')});
+    progress.style.width=`${((index+1)/slides.length)*100}%`;
+    const canonicalHash=`#${index+1}`;
+    if(hashMode==='replace')history.replaceState({deckSlide:index},'',canonicalHash);else if(hashMode==='push'&&location.hash!==canonicalHash)location.hash=String(index+1);
+    const s=slides[index];notes.querySelector('p').innerHTML=`<span class="timecue">${s.dataset.time}</span><br>${s.dataset.notes||'No notes.'}`;
+    document.title=`${String(index+1).padStart(2,'0')} · ${s.dataset.title} | OA3801`;
+  };
+  const go=(n)=>{const focusWasInSlide=slides[index].contains(document.activeElement);index=Math.max(0,Math.min(slides.length-1,n));render();if(focusWasInSlide)document.getElementById('next').focus()};
+  const overlays=[notes,sources,overview,help];
+  const canRestoreFocus=el=>el?.isConnected&&el.getClientRects().length&&!el.closest('[inert]')&&!el.closest('[aria-hidden="true"]');
+  const closeOverlays=(restore=true)=>{overlays.forEach(x=>{x.classList.remove('open');x.setAttribute('aria-hidden','true')});setModalIsolation(false);if(restore){if(canRestoreFocus(returnFocus))returnFocus.focus();else document.getElementById('next').focus();returnFocus=null}};
+  const toggle=(el)=>{const opening=!el.classList.contains('open');closeOverlays(false);if(opening){returnFocus=document.activeElement;el.classList.add('open');el.setAttribute('aria-hidden','false');setModalIsolation(true);requestAnimationFrame(()=>{(el.querySelector('button,a')||el).focus()})}else closeOverlays(true)};
+  slides.forEach((s,i)=>{const t=document.createElement('button');t.className='thumb';t.innerHTML=`<b>${String(i+1).padStart(2,'0')}</b><span>${s.dataset.title}</span>`;t.onclick=()=>{go(i);closeOverlays(false);document.getElementById('next').focus()};overview.appendChild(t)});
+  const toggleFullscreen=async()=>{try{if(!document.fullscreenElement){if(typeof document.documentElement.requestFullscreen!=='function')throw new Error('Fullscreen unsupported');await document.documentElement.requestFullscreen()}else{if(typeof document.exitFullscreen!=='function')throw new Error('Fullscreen exit unsupported');await document.exitFullscreen()}}catch{showToast('Fullscreen unavailable in this browser or viewing context')}};
+  document.getElementById('prev').onclick=()=>go(index-1);document.getElementById('next').onclick=()=>go(index+1);document.getElementById('notesBtn').onclick=()=>toggle(notes);document.getElementById('sourcesBtn').onclick=()=>toggle(sources);document.getElementById('overviewBtn').onclick=()=>toggle(overview);document.getElementById('fullscreenBtn').onclick=toggleFullscreen;document.getElementById('helpBtn').onclick=()=>toggle(help);
+  const actionControls={notes:'notesBtn',sources:'sourcesBtn',overview:'overviewBtn',fullscreen:'fullscreenBtn'};
+  document.querySelectorAll('.help-action').forEach(btn=>btn.onclick=()=>{closeOverlays(false);const control=document.getElementById(actionControls[btn.dataset.action]);control.focus();control.click()});
+  const copyText=async (text,returnTo)=>{
+    if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return}
+    const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);
+    try{area.select();if(!document.execCommand('copy'))throw new Error('Clipboard fallback rejected the copy')}finally{area.remove();if(canRestoreFocus(returnTo))returnTo.focus()}
+  };
+  document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=async e=>{e.stopPropagation();try{await copyText(document.getElementById(btn.dataset.copy).innerText,btn);showToast('Prompt copied')}catch{showToast('Copy unavailable — select the prompt manually')}});
+  document.querySelectorAll('.overlay-close').forEach(btn=>btn.onclick=()=>closeOverlays(true));
+  document.querySelectorAll('a[target="_blank"]').forEach(a=>a.rel='noopener');
+  document.addEventListener('keydown',async e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    const activeOverlay=overlays.find(x=>x.classList.contains('open'));
+    if(e.key==='Escape'&&activeOverlay){e.preventDefault();closeOverlays(true);return}
+    if(activeOverlay&&e.key==='Tab'){
+      const focusable=[...activeOverlay.querySelectorAll('button,a[href],input,textarea,select,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.getClientRects().length);
+      if(!focusable.length){e.preventDefault();activeOverlay.focus();return}
+      const first=focusable[0],last=focusable.at(-1);
+      if(!activeOverlay.contains(document.activeElement)){e.preventDefault();first.focus();return}
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+      return;
+    }
+    if(activeOverlay)return;
+    const interactiveTarget=e.target instanceof Element&&e.target.closest('button,a,input,textarea,select,[contenteditable="true"]');
+    if(interactiveTarget&&(e.key===' '||e.key==='Enter')) return;
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(index+1)}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(index-1)}
+    else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(slides.length-1)}
+    else if(e.key.toLowerCase()==='n'){e.preventDefault();toggle(notes)}else if(e.key.toLowerCase()==='s'){e.preventDefault();toggle(sources)}else if(e.key.toLowerCase()==='o'){e.preventDefault();toggle(overview)}else if(e.key==='?'){e.preventDefault();toggle(help)}
+    else if(e.key.toLowerCase()==='f'){e.preventDefault();await toggleFullscreen()}
+    else if(e.key.toLowerCase()==='r'){e.preventDefault();go(0);showToast('Returned to slide 1')}
+  });
+  const clearDismissPointer=()=>{dismissPointer=null;clearTimeout(dismissPointerTimer)};
+  document.addEventListener('pointerdown',e=>{const activeOverlay=overlays.find(x=>x.classList.contains('open'));if(!activeOverlay)return;const panel=activeOverlay===help?help.querySelector('.helpbox'):activeOverlay;if(!panel.contains(e.target)){if(e.pointerType==='touch'){touchConsumed=true}if(e.pointerType==='touch'||e.pointerType==='pen'){clearDismissPointer();dismissPointer={id:e.pointerId,type:e.pointerType,startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,releasedAt:null}}e.preventDefault();e.stopImmediatePropagation();closeOverlays(true)}},true);
+  document.addEventListener('pointerup',e=>{if(!dismissPointer||e.pointerId!==dismissPointer.id)return;dismissPointer.x=e.clientX;dismissPointer.y=e.clientY;dismissPointer.releasedAt=performance.now();clearTimeout(dismissPointerTimer);dismissPointerTimer=setTimeout(clearDismissPointer,900)},true);
+  document.addEventListener('pointercancel',e=>{if(dismissPointer&&e.pointerId===dismissPointer.id)clearDismissPointer()},true);
+  document.addEventListener('click',e=>{if(!dismissPointer||dismissPointer.releasedAt===null)return;const age=performance.now()-dismissPointer.releasedAt,near=Math.hypot(e.clientX-dismissPointer.x,e.clientY-dismissPointer.y)<=28,samePointer=typeof e.pointerId==='number'&&e.pointerId===dismissPointer.id,compatMouse=(!e.pointerType||e.pointerType==='mouse')&&near;if(age<=900&&near&&(samePointer||compatMouse)){clearDismissPointer();e.preventDefault();e.stopImmediatePropagation()}},true);
+  window.addEventListener('hashchange',()=>{const requested=parseHash();if(requested===null){history.back();return}if(requested!==index){const focusWasInSlide=slides[index].contains(document.activeElement);index=requested;render('none');if(focusWasInSlide)document.getElementById('next').focus()}history.replaceState({deckSlide:index},'',`#${index+1}`)});
+  document.addEventListener('touchstart',e=>{if(touchConsumed||overlays.some(x=>x.classList.contains('open'))){touchConsumed=true;touchX=null;return}touchX=e.touches[0].clientX},{passive:true});document.addEventListener('touchend',e=>{if(touchConsumed){touchConsumed=false;touchX=null;return}if(touchX===null||overlays.some(x=>x.classList.contains('open'))){touchX=null;return}const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>70)go(index+(dx<0?1:-1));touchX=null},{passive:true});document.addEventListener('touchcancel',()=>{touchConsumed=false;touchX=null},{passive:true});
+  render('replace');
+})();
+</script>
+</body>
+</html>

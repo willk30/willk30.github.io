@@ -1,56 +1,53 @@
 ---
 layout: default
 ---
-<div class="post waves-home">
-  <div class="waves-shell">
-    <div class="waves-sky" aria-hidden="true"></div>
-    <canvas class="waves-canvas" id="waves-bg" aria-hidden="true"></canvas>
+<div class="home-grid">
+  <aside class="profile-rail" aria-label="Profile">
+    <div class="profile-head">
+      <picture class="profile-picture">
+        <source srcset="{{ '/assets/img/prof_pic.webp' | relative_url }}" type="image/webp">
+        <img
+          src="{{ '/assets/img/prof_pic_440.jpg' | relative_url }}"
+          alt="Will Kirschenman"
+          class="profile-photo"
+          width="196"
+          height="196"
+          loading="eager"
+          decoding="async"
+        >
+      </picture>
 
-    <div class="waves-intro">
-      <aside class="waves-sidebar" aria-label="Profile">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class="waves-avatar" sizes="220px" alt="Will Kirschenman" cache_bust=true
-          %}
-        {% endif %}
-        <h1 class="waves-sidebar-name">Will Kirschenman</h1>
-        <p class="waves-sidebar-role">Assistant Professor, Naval Postgraduate School</p>
-        <ul class="waves-sidebar-meta">
-          <li>Monterey, CA</li>
-          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-          {% if site.github_username %}
-            <li><a href="https://github.com/{{ site.github_username }}">GitHub</a></li>
-          {% endif %}
-        </ul>
-        <nav class="waves-sidebar-links" aria-label="Site sections">
-          <a href="{{ '/teaching/' | relative_url }}">Teaching</a>
-          <a href="{{ '/writing/' | relative_url }}">Writing</a>
-          <a href="{{ '/research/' | relative_url }}">Research</a>
-          <a href="{{ '/cv/' | relative_url }}">CV</a>
-          <a href="{{ '/assets/pdf/Kirschenman_CV.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
-        </nav>
-      </aside>
-
-      <div class="waves-main">
-        <article class="waves-about">
-          {{ content }}
-        </article>
-
-        {% if page.news and site.announcements.enabled %}
-          <section class="waves-news" aria-labelledby="news-heading">
-            <h2 id="news-heading"><a href="{{ '/news/' | relative_url }}">Recent news</a></h2>
-            {% include news.liquid limit=true %}
-          </section>
-        {% endif %}
-
-        {% if page.social %}
-          <div class="social waves-social">
-            <div class="contact-icons">{% include social.liquid %}</div>
-            <div class="contact-note">{{ site.contact_note }}</div>
-          </div>
-        {% endif %}
+      <div class="profile-id">
+        <p class="profile-role">Assistant Professor</p>
+        <p class="profile-dept">Operations Research Department<br>Naval Postgraduate School</p>
+        <p class="profile-meta">Monterey, CA<br><a href="mailto:{{ site.email | encode_email }}">{{ site.email }}</a></p>
       </div>
     </div>
+
+    <ul class="profile-links" aria-label="Links and profiles">
+      <li><a href="{{ '/assets/pdf/Kirschenman_CV.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">{% include icons.liquid name="pdf" %}<span>CV (PDF)</span></a></li>
+      <li><a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">{% include icons.liquid name="scholar" %}<span>Google Scholar</span></a></li>
+      <li><a href="https://orcid.org/{{ site.orcid_id }}">{% include icons.liquid name="orcid" %}<span>ORCID</span></a></li>
+      <li><a href="https://github.com/{{ site.github_username }}">{% include icons.liquid name="github" %}<span>GitHub</span></a></li>
+      <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">{% include icons.liquid name="linkedin" %}<span>LinkedIn</span></a></li>
+      <li><a href="{{ site.substack_url }}">{% include icons.liquid name="substack" %}<span>Substack</span></a></li>
+      <li><a href="https://www.researchgate.net/profile/{{ site.research_gate_profile }}/">{% include icons.liquid name="researchgate" %}<span>ResearchGate</span></a></li>
+    </ul>
+  </aside>
+
+  <div class="home-main">
+    <article class="home-about">
+      {{ content }}
+    </article>
+
+    {% if page.news and site.announcements.enabled %}
+      <section class="home-news" aria-labelledby="news-heading">
+        <div class="section-bar">
+          <h2 id="news-heading">Recent news</h2>
+          <a class="section-more" href="{{ '/news/' | relative_url }}">All news</a>
+        </div>
+        {% include news.liquid limit=true %}
+      </section>
+    {% endif %}
   </div>
 </div>
