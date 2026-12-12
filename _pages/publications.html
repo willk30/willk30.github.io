@@ -2,20 +2,21 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: Journal articles, trade publications, and dissertation.
+description: Journal articles, data, code, practitioner articles and my dissertation.
 nav: true
 nav_order: 2
 ---
 
-<p class="pub-intro">Also indexed on <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a> and <a href="https://orcid.org/{{ site.orcid_id }}">ORCID</a>. Datasets and code for both journal articles live on Dryad.</p>
-
-<div class="publications">
-  <h2 class="pub-section">Refereed journal articles</h2>
+<section class="spread">
+  <h2>Journal articles</h2>
   {% bibliography --query @*[keywords=refereed] %}
-
-  <h2 class="pub-section">Trade publications</h2>
+</section>
+<section class="spread">
+  <h2>Army Sustainment</h2>
   {% bibliography --query @*[keywords=trade] %}
-
-  <h2 class="pub-section">Dissertation</h2>
+</section>
+<section class="spread">
+  <h2>Dissertation</h2>
   {% bibliography --query @*[keywords=thesis] %}
-</div>
+</section>
+<p class="afterword"><a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a> · <a href="https://orcid.org/{{ site.orcid_id }}">ORCID</a></p>

@@ -1,53 +1,24 @@
 ---
 layout: default
 ---
-<div class="home-grid">
-  <aside class="profile-rail" aria-label="Profile">
-    <div class="profile-head">
-      <picture class="profile-picture">
-        <source srcset="{{ '/assets/img/prof_pic.webp' | relative_url }}" type="image/webp">
-        <img
-          src="{{ '/assets/img/prof_pic_440.jpg' | relative_url }}"
-          alt="Will Kirschenman"
-          class="profile-photo"
-          width="196"
-          height="196"
-          loading="eager"
-          decoding="async"
-        >
-      </picture>
-
-      <div class="profile-id">
-        <p class="profile-role">Assistant Professor</p>
-        <p class="profile-dept">Operations Research Department<br>Naval Postgraduate School</p>
-        <p class="profile-meta">Monterey, CA<br><a href="mailto:{{ site.email | encode_email }}">{{ site.email }}</a></p>
+<div class="cover">
+  <h1>{{ site.title }}</h1>
+  <div class="intro">
+    <div class="bio">
+      <img src="{{ '/assets/img/prof_pic.webp' | relative_url }}" alt="Will Kirschenman" width="440" height="440">
+      {{ content }}
+      <div class="contact">
+        <a href="mailto:{{ site.email | encode_email }}">Email me {% include icons.liquid name="out" %}</a>
+        <a href="{{ '/assets/pdf/Kirschenman_CV.pdf' | relative_url }}">CV (PDF) {% include icons.liquid name="out" %}</a>
       </div>
     </div>
-
-    <ul class="profile-links" aria-label="Links and profiles">
-      <li><a href="{{ '/assets/pdf/Kirschenman_CV.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">{% include icons.liquid name="pdf" %}<span>CV (PDF)</span></a></li>
-      <li><a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">{% include icons.liquid name="scholar" %}<span>Google Scholar</span></a></li>
-      <li><a href="https://orcid.org/{{ site.orcid_id }}">{% include icons.liquid name="orcid" %}<span>ORCID</span></a></li>
-      <li><a href="https://github.com/{{ site.github_username }}">{% include icons.liquid name="github" %}<span>GitHub</span></a></li>
-      <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">{% include icons.liquid name="linkedin" %}<span>LinkedIn</span></a></li>
-      <li><a href="{{ site.substack_url }}">{% include icons.liquid name="substack" %}<span>Substack</span></a></li>
-      <li><a href="https://www.researchgate.net/profile/{{ site.research_gate_profile }}/">{% include icons.liquid name="researchgate" %}<span>ResearchGate</span></a></li>
-    </ul>
-  </aside>
-
-  <div class="home-main">
-    <article class="home-about">
-      {{ content }}
-    </article>
-
-    {% if page.news and site.announcements.enabled %}
-      <section class="home-news" aria-labelledby="news-heading">
-        <div class="section-bar">
-          <h2 id="news-heading">Recent news</h2>
-          <a class="section-more" href="{{ '/news/' | relative_url }}">All news</a>
-        </div>
-        {% include news.liquid limit=true %}
-      </section>
-    {% endif %}
+    {% include packing.liquid %}
   </div>
 </div>
+<section class="papers" aria-labelledby="selected-work">
+  <div class="section-bar">
+    <h2 id="selected-work">Selected papers</h2>
+    <a href="{{ '/publications/' | relative_url }}">All publications {% include icons.liquid name="next" %}</a>
+  </div>
+  {% bibliography --query @*[keywords=refereed] --template selected %}
+</section>

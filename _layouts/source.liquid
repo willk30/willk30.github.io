@@ -1,0 +1,7 @@
+---
+---
+<div class="inline-links">
+  {% if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">{{ entry.journal }}, {{ entry.year }} {% include icons.liquid name="out" %}</a>{% endif %}
+  {% if entry.pdf %}<a href="{{ entry.pdf }}">Dissertation (PDF) {% include icons.liquid name="out" %}</a>{% endif %}
+  {% if entry.data %}<a href="{{ entry.data }}">Data and code {% include icons.liquid name="out" %}</a>{% endif %}
+</div>

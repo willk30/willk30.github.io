@@ -1,32 +1,47 @@
-# willk30.github.io
+# Will Kirschenman
 
-Personal academic website for William Kirschenman, Assistant Professor of Operations Research at the Naval Postgraduate School. Built with [Jekyll](https://jekyllrb.com/) and `jekyll-scholar` with a restrained academic serif/sans design, and deployed to GitHub Pages via `.github/workflows/deploy.yml`.
+[Personal site](https://willk30.github.io) built with Jekyll and jekyll-scholar. GitHub Pages deploys from master through `.github/workflows/deploy.yml`. A pull request builds and verifies the site without deploying it.
 
-Live site: https://willk30.github.io
+## Build and check
 
-## Structure
+Use Ruby 3.3, Bundler, Python 3 and Poppler. The site serves its own fonts and artwork.
 
-| What | Where |
-|---|---|
-| Home page bio and path | `_pages/about.md` |
-| Research overview | `_pages/research.md` |
-| Publications | `_bibliography/papers.bib` (venue badges in `_data/venues.yml`) |
-| Teaching and thesis advising | `_data/teaching.yml` and `_data/advising.yml` (rendered on `/teaching/` and `/cv/`) |
-| Talks | `_data/talks.yml` (rendered on `/talks/` and `/cv/`) |
-| Writing and press | `_data/writing.yml` (synced daily from Substack via `scripts/sync_substack.py`) |
-| CV page and public PDF | `_data/cv.yml`, `cv-src/Kirschenman_CV.tex`, `assets/pdf/Kirschenman_CV.pdf`, `files/Kirschenman_CV.pdf` |
-| News items | `_news/YYYY-MM-DD-slug.md` (newest six show on Home; all show on `/news/`) |
-| Teaching explainers | `materials/` (standalone HTML copied verbatim) |
-| Slides and posters | `files/` and `documents/` |
-| Styles and scripts | `assets/css/main.scss`, `assets/js/theme-init.js`, `assets/js/site.js` |
-
-## Local development and verification
-
-```bash
+```sh
 bundle install
-python3 scripts/sync_substack.py --non-fatal
 bundle exec jekyll build --trace
-python3 scripts/verify_site.py _site
+python3 scripts/verify_site.py _site --require-pdftotext
 ```
 
-Ruby 3.3+ and Bundler are required for local Jekyll builds; Python 3 stdlib powers Substack syncing and pre-flight verification; Tectonic builds the sanitized public CV PDF from `cv-src/Kirschenman_CV.tex`.
+The verifier checks local paths and anchors, public contact information, page structure, copy and asset budgets. It reads PDF text and links, plus PowerPoint XML. Check screenshots and images separately.
+
+## Editing
+
+| Content | Source |
+|---|---|
+| Introduction | `_pages/about.md` and `_layouts/about.liquid` |
+| Two packing layouts | `_data/packing.yml` and `_includes/packing.liquid` |
+| Research | `_pages/research.md` |
+| Papers, data and citations | `_bibliography/papers.bib` feeds Home, Research, Publications, Writing and CV |
+| Teaching and advising | `_data/teaching.yml` and `_data/advising.yml` |
+| Talks | `_data/talks.yml` |
+| Interviews and press | `_data/writing.yml`. The Writing page links to Substack once. The optional archive script is outside the build. |
+| CV | `_data/cv.yml` and the shared lists above. Keep `cv-src/Kirschenman_CV.tex` in sync. |
+| News | `_news/` |
+| Standalone guides | `materials/` |
+| Downloads with stable URLs | `files/`, `documents/`, `assets/pdf/` |
+| Layout and controls | `assets/css/main.scss`, `assets/js/theme-init.js` and `assets/js/site.js` |
+
+After changing the CV, use Tectonic to update both copies. Check all pages before deploying.
+
+```sh
+tectonic --outdir assets/pdf cv-src/Kirschenman_CV.tex
+cp assets/pdf/Kirschenman_CV.pdf files/Kirschenman_CV.pdf
+```
+
+## Artwork and sources
+
+The six rectangles use the dimensions in Table 1 and the positions in Figure 1 of [Kirschenman et al. (2026)](https://doi.org/10.1002/nav.70087). The 700 by 350 container opens at the midpoint of the left side. Crate height is illustrative. The score comparison comes from Table 7 of the same paper.
+
+The Monterey Bay contours come from [NOAA National Centers for Environmental Information, ETOPO 2022 15 Arc-Second Global Relief Model](https://doi.org/10.25921/fd45-gt74), accessed December 11, 2026. The SVG uses 100 m intervals, covering 122.53 to 121.67 degrees west and 36.42 to 37.05 degrees north.
+
+Archivo and Brygada 1918 are distributed under the SIL Open Font License. See `assets/fonts/` for the licenses.

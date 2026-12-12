@@ -1,0 +1,12 @@
+{% for c in include.courses %}
+  <article class="entry-block">
+    <h3>{% if c.code %}{{ c.code }} · {% endif %}{{ c.title }}</h3>
+    <p class="entry-meta">{{ c.role }} · {{ c.terms }}</p>
+    <p>{{ c.description }}</p>
+    {% if c.links %}
+      <p class="inline-links">
+        {% for l in c.links %}<a href="{{ l.url }}">{{ l.name }} {% include icons.liquid name="next" %}</a>{% endfor %}
+      </p>
+    {% endif %}
+  </article>
+{% endfor %}

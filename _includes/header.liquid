@@ -1,6 +1,9 @@
 <header class="site-header">
   <div class="nav-shell">
-    <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.first_name }} {{ site.last_name }}</a>
+    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{% if page.url == '/' %}Monterey, CA. {% endif %}Will Kirschenman, home">
+      <img src="{{ site.favicon | relative_url }}" width="38" height="38" alt="">
+      {% if page.url == '/' %}<span>Monterey, CA</span>{% else %}{{ site.title }}{% endif %}
+    </a>
 
     <div class="nav-controls">
       <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
@@ -9,7 +12,6 @@
       </button>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-        <a href="{{ '/' | relative_url }}" {% if page.permalink == '/' %}class="is-active" aria-current="page"{% endif %}>Home</a>
         {% assign nav_pages = site.pages | where_exp: "p", "p.nav == true" | sort: "nav_order" %}
         {% for p in nav_pages %}
           <a href="{{ p.url | relative_url }}" {% if page.url == p.url %}class="is-active" aria-current="page"{% endif %}>{{ p.title }}</a>

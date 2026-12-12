@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-<a href="https://www.army.mil/article/293624/automating_combat_loading_to_strengthen_lsco_readiness">Automating Combat Loading to Strengthen LSCO Readiness</a> is out in <em>Army Sustainment</em>, with John Constantino, Sebastian Heese, Russell King, and Brandon McConnell.
+We wrote about <a href="https://www.army.mil/article/293624/automating_combat_loading_to_strengthen_lsco_readiness">automating combat loading</a> for <em>Army Sustainment</em>.

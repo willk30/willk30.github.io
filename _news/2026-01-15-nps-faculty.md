@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-Accepted a faculty position in the <a href="https://nps.edu/web/or">Operations Research Department</a> at the Naval Postgraduate School, starting summer 2026.
+I accepted a faculty position at the Naval Postgraduate School in Monterey.

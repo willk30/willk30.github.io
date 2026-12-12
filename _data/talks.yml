@@ -8,7 +8,7 @@
 
 - title: A Multi-Level Prioritized Packing Framework for Spatial Optimization
   type: Invited seminar
-  event: Operations Research Program seminar, Department of Industrial and Systems Engineering, North Carolina State University
+  event: NC State Operations Research seminar
   location: Raleigh, NC
   when: February 23, 2026
   date: "2026-02-23"
@@ -21,8 +21,8 @@
   type: Conference presentation
   event: INFORMS Annual Meeting
   location: Atlanta, GA
-  when: October 2025
-  date: "2025-10-27"
+  when: October 28, 2025
+  date: "2025-10-28"
   year: 2025
   coauthors: H. S. Heese, M. G. Kay, R. E. King, and B. M. McConnell
   links:
@@ -33,8 +33,8 @@
   type: Conference presentation
   event: 63rd Army Operations Research Symposium (AORS)
   location: Aberdeen Proving Ground, MD
-  when: 2025
-  date: "2025-05-01"
+  when: September 23, 2025
+  date: "2025-09-23"
   year: 2025
   coauthors: H. S. Heese, M. G. Kay, R. E. King, and B. M. McConnell
   links:
@@ -46,7 +46,7 @@
   event: 93rd Military Operations Research Society (MORS) Symposium, Working Group 29
   location: Leesburg, VA
   when: June 2025
-  date: "2025-06-02"
+  date: "2025-06-09"
   year: 2025
   coauthors: H. S. Heese, M. G. Kay, R. E. King, and B. M. McConnell
   links:
@@ -58,7 +58,7 @@
   event: 93rd Military Operations Research Society (MORS) Symposium, Working Group 16
   location: Leesburg, VA
   when: June 2025
-  date: "2025-06-01"
+  date: "2025-06-09"
   year: 2025
   coauthors: H. S. Heese, M. G. Kay, R. E. King, and B. M. McConnell
   links:
@@ -106,7 +106,7 @@
   event: 90th Military Operations Research Society (MORS) Symposium
   location: Marine Corps Base Quantico, VA
   when: June 2022
-  date: "2022-06-01"
+  date: "2022-06-13"
   year: 2022
   coauthors: K. Brown
   links:

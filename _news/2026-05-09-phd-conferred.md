@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-Finished my Ph.D. in Operations Research at NC State and received the ISE <strong>Outstanding Dissertation Award</strong>, <strong>Shook Mentor Award</strong>, and Phi Kappa Phi induction.
+I finished my Ph.D. at NC State and received the <a href="https://ise.ncsu.edu/about/departmental-awards/">Outstanding Dissertation and Shook Mentor awards</a>.

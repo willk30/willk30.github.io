@@ -3,19 +3,24 @@ layout: default
 ---
 <div class="page-wrap cv-wrap">
   <header class="page-head cv-head">
-    <div>
-      <h1>{{ page.title }}</h1>
-      {% if page.description %}
-        <p class="page-desc">{{ page.description }}</p>
-      {% endif %}
-    </div>
+    <h1>{{ page.title }}</h1>
     {% if page.cv_pdf %}
       <a class="cta-btn cv-pdf-btn" href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}" target="_blank" rel="noopener noreferrer">
         {% include icons.liquid name="pdf" %}
-        <span>Download PDF</span>
+        <span>Open PDF</span>
       </a>
     {% endif %}
   </header>
+
+  <nav class="cv-index" aria-label="CV sections">
+    <a href="#education">Education</a>
+    <a href="#fellowships-and-awards">Awards</a>
+    <a href="#publications">Publications</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#thesis-advising">Advising</a>
+    <a href="#presentations">Talks</a>
+    <a href="#professional-experience">Experience</a>
+  </nav>
 
   <div class="cv-sections">
     {% for entry in site.data.cv %}
@@ -67,7 +72,7 @@ layout: default
             {% for grp in entry.contents %}
               <li>
                 <strong>{{ grp.title }}:</strong>
-                {{ grp.items | join: '; ' }}
+                {{ grp.items | join: ', ' }}
               </li>
             {% endfor %}
           </ul>
@@ -80,7 +85,7 @@ layout: default
         {% endif %}
       </section>
 
-      {% if entry.title == 'Fellowships and Awards' %}
+      {% if entry.title == 'Fellowships and awards' %}
         <section class="cv-section" id="publications">
           <h2 class="cv-section-title">Publications</h2>
           {{ content }}
@@ -93,7 +98,7 @@ layout: default
               <li class="cv-entry">
                 <div class="cv-year">{{ c.terms }}</div>
                 <div class="cv-detail">
-                  <div class="cv-role">{{ c.code }}: {{ c.title }}</div>
+                  <div class="cv-role">{% if c.code %}{{ c.code }} · {% endif %}{{ c.title }}</div>
                   <div class="cv-org">Naval Postgraduate School · {{ c.role }}</div>
                 </div>
               </li>
@@ -102,7 +107,7 @@ layout: default
               <li class="cv-entry">
                 <div class="cv-year">{{ c.terms }}</div>
                 <div class="cv-detail">
-                  <div class="cv-role">{{ c.code }}: {{ c.title }}</div>
+                  <div class="cv-role">{% if c.code %}{{ c.code }} · {% endif %}{{ c.title }}</div>
                   <div class="cv-org">North Carolina State University · {{ c.role }}</div>
                 </div>
               </li>
@@ -111,7 +116,7 @@ layout: default
         </section>
 
         <section class="cv-section" id="thesis-advising">
-          <h2 class="cv-section-title">Thesis Advising</h2>
+          <h2 class="cv-section-title">Thesis advising</h2>
           <ul class="cv-timeline">
             {% for adv in site.data.advising %}
               <li class="cv-entry">
@@ -126,7 +131,7 @@ layout: default
         </section>
 
         <section class="cv-section" id="presentations">
-          <h2 class="cv-section-title">Selected Presentations</h2>
+          <h2 class="cv-section-title">Selected presentations</h2>
           {% assign cv_talks = site.data.talks | sort: 'date' | reverse %}
           <ul class="cv-timeline">
             {% for t in cv_talks limit: 5 %}
@@ -139,7 +144,7 @@ layout: default
               </li>
             {% endfor %}
           </ul>
-          <p class="cv-more-note">All {{ site.data.talks.size }} seminars, conference talks, and posters (with slides where available) are on the <a href="{{ '/talks/' | relative_url }}">talks page</a>.</p>
+          <p class="inline-links"><a href="{{ '/talks/' | relative_url }}">All talks and slides</a></p>
         </section>
       {% endif %}
     {% endfor %}

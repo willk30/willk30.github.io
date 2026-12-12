@@ -3,7 +3,7 @@ title: Will Kirschenman
 first_name: William
 last_name: Kirschenman
 email: william.kirschenman@nps.edu
-description: Will Kirschenman, Assistant Professor of Operations Research at the Naval Postgraduate School in Monterey.
+description: Will Kirschenman, Military Assistant Professor of Operations Research at the Naval Postgraduate School in Monterey.
 keywords: operations research, spatial optimization, bin packing, load planning, gpu optimization, weight-space analysis, naval postgraduate school
 lang: en
 
@@ -11,7 +11,6 @@ url: https://willk30.github.io
 baseurl: ""
 og_image: /assets/img/og-card.png
 favicon: /assets/img/favicon.svg
-last_updated: true
 
 # Profiles
 github_username: willk30
@@ -25,10 +24,6 @@ substack_url: https://willk30.substack.com
 collections:
   news:
     output: false
-
-announcements:
-  enabled: true
-  limit: 6
 
 # Markdown & Sass
 markdown: kramdown
@@ -80,7 +75,7 @@ plugins:
 # Bibliography (jekyll-scholar)
 scholar:
   last_name: [Kirschenman]
-  first_name: [William, Will, W.]
+  first_name: [William, William K., Will, W.]
   style: apa
   locale: en
   source: /_bibliography/
@@ -90,6 +85,5 @@ scholar:
   replace_strings: true
   join_strings: true
   query: "@*"
-  group_by: year
-  group_order: descending
+  group_by: none
   filtered_bibtex_keywords: [abbr, abstract, arxiv, bibtex_show, blog, code, data, html, keywords, pdf, poster, preprint, preview, selected, slides, supp, video, website]

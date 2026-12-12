@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-Joined NC State College of Engineering's <a href="https://open.spotify.com/show/3lTIn37UWFNgCzLOB68Wcn">Engineering Pack Pod</a> for an episode on agentic AI: "Understanding AI: From Chatbots to Agentic Intelligence."
+Marcy Bullock and I talked about <a href="https://podcasts.apple.com/us/podcast/understanding-ai-from-chatbots-to-agentic-intelligence/id1879965472?i=1000764383576">coding with AI</a> on <em>Engineering Pack Pod</em>.

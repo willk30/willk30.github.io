@@ -12,7 +12,7 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 ALLOWED_EMAIL = "william.kirschenman@nps.edu"
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -70,9 +70,6 @@ def strip_non_authored_sections(raw_html: str) -> str:
     txt = re.sub(r"<head\b.*?</head>", " ", raw_html, flags=re.S | re.I)
     txt = re.sub(r"<script\b.*?</script>", " ", txt, flags=re.S | re.I)
     txt = re.sub(r"<style\b.*?</style>", " ", txt, flags=re.S | re.I)
-    # Exclude dynamic Substack lists where post titles/subtitles originate externally
-    txt = re.sub(r'<ul[^>]*data-external-feed="true"[^>]*>.*?</ul>', " ", txt, flags=re.S)
-    txt = re.sub(r'<li[^>]*data-external-feed="true"[^>]*>.*?</li>', " ", txt, flags=re.S)
     txt = re.sub(r"<[^>]+>", " ", txt)
     return html_lib.unescape(txt)
 
@@ -83,7 +80,7 @@ def main() -> int:
     parser.add_argument(
         "--require-pdftotext",
         action="store_true",
-        help="Fail if pdftotext is unavailable for scanning public CV PDFs.",
+        help="Fail if pdftotext is unavailable for scanning all public PDFs.",
     )
     args = parser.parse_args()
 
@@ -110,13 +107,24 @@ def main() -> int:
         if h1 != h2:
             errors.append("CV PDF mismatch between assets/pdf/Kirschenman_CV.pdf and files/Kirschenman_CV.pdf")
 
-        if shutil.which("pdftotext"):
-            pdf_txt = subprocess.check_output(["pdftotext", str(cv_assets), "-"], text=True)
-            check_pii_and_emails(pdf_txt, "assets/pdf/Kirschenman_CV.pdf", errors)
-            if re.search(r"[\u2018\u201c\u201d]", pdf_txt):
+    # The legacy files still have public URLs even when no page links to them.
+    pdfs = sorted(site_dir.rglob("*.pdf"))
+    if shutil.which("pdftotext"):
+        for pdf in pdfs:
+            label = pdf.relative_to(site_dir).as_posix()
+            pdf_txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
+            check_pii_and_emails(pdf_txt, label, errors)
+            if re.search(r"(?<!\d)\(?\d{3}\)?[. -]\d{3}[-.]\d{4}(?!\d)", pdf_txt):
+                errors.append(f"Possible phone number in {label}")
+            if pdf == cv_assets and re.search(r"[\u2018\u201c\u201d]", pdf_txt):
                 errors.append("Curly quotation marks found in public CV PDF")
-        elif args.require_pdftotext:
-            errors.append("pdftotext is required (--require-pdftotext) to verify CV PDFs")
+            if shutil.which("pdfinfo"):
+                urls = subprocess.check_output(["pdfinfo", "-url", str(pdf)], text=True)
+                check_pii_and_emails(unquote(urls), label + " links", errors)
+    elif args.require_pdftotext:
+        errors.append("pdftotext is required to verify PDF contact information")
+    else:
+        print("WARNING: PDF checks skipped (pdftotext unavailable).", file=sys.stderr)
 
     # 2. Scan all built text files and PowerPoint decks for PII and non-NPS emails
     pptx_count = 0
@@ -173,6 +181,10 @@ def main() -> int:
         if not (site_dir / route).is_file():
             errors.append(f"Missing required route in _site/: {route}")
 
+    fragment_ids = {
+        path: set(re.findall(r'\bid=["\']([^"\']+)', path.read_text(encoding="utf-8")))
+        for path in html_files
+    }
     for html_path in html_files:
         rel = html_path.relative_to(site_dir).as_posix()
         raw = html_path.read_text(encoding="utf-8", errors="replace")
@@ -193,6 +205,11 @@ def main() -> int:
             if h1_count != 1:
                 errors.append(f"Expected 1 <h1> in {rel}, found {h1_count}")
 
+            substack_links = re.findall(r'href="https://willk30\.substack\.com[^"]*"', raw)
+            if len(substack_links) != int(rel == "writing/index.html"):
+                errors.append(f"Expected only one Substack link on Writing and none elsewhere: {rel}")
+            if re.search(r'href="https://doi.org/10\.31224/', raw):
+                errors.append(f"Preprint link for a published article in {rel}")
             authored = strip_non_authored_sections(raw)
             for label, pat in VOICE_CHECKS:
                 m = pat.search(authored)
@@ -200,18 +217,19 @@ def main() -> int:
                     errors.append(f"Voice check '{label}' triggered in {rel}: {m.group(0)!r}")
 
         for attr_val in re.findall(r'(?:href|src)=["\']([^"\']+)["\']', raw, flags=re.I):
-            if attr_val.startswith(("http://", "https://", "mailto:", "javascript:", "data:", "#")):
+            url = urlsplit(html_lib.unescape(attr_val))
+            if url.scheme or url.netloc:
                 continue
-            if not attr_val.startswith("/"):
+            if url.path and not url.path.startswith("/"):
                 continue
-            clean = unquote(attr_val.split("#", 1)[0].split("?", 1)[0]).lstrip("/")
-            if not clean:
-                target_ok = (site_dir / "index.html").is_file()
-            else:
-                cand = site_dir / clean
-                target_ok = cand.is_file() or (cand / "index.html").is_file()
-            if not target_ok:
+            target = site_dir / unquote(url.path).lstrip("/") if url.path else html_path
+            if target.is_dir():
+                target /= "index.html"
+            if not target.is_file():
                 errors.append(f"Broken internal link '{attr_val}' in {rel}")
+            elif url.fragment and target in fragment_ids and not is_standalone_material:
+                if unquote(url.fragment) not in fragment_ids[target]:
+                    errors.append(f"Missing anchor '{attr_val}' in {rel}")
 
     # 4. Payload & theme file budget
     theme_files = []
@@ -238,6 +256,7 @@ def main() -> int:
 
     print("=== SITE VERIFICATION SUMMARY ===")
     print(f"HTML routes checked: {len(html_files)} (+ {pptx_count} PPTX decks scanned)")
+    print(f"PDF files checked:    {len(pdfs) if shutil.which('pdftotext') else 0}")
     print(f"Theme plumbing files: {len(theme_files)} files ({theme_bytes / 1024:.1f} KB source)")
     print(f"Compiled main.css:    {css_bytes:,} bytes ({css_bytes / 1024:.2f} KB)")
     print(f"Total custom JS:      {js_bytes:,} bytes ({js_bytes / 1024:.2f} KB across {len(js_files)} files)")
@@ -249,7 +268,7 @@ def main() -> int:
             print(f"  - {e}")
         return 1
 
-    print("\nALL PRE-FLIGHT CHECKS PASSED (0 PII, 0 disallowed emails, 0 broken links, 0 voice violations).")
+    print("\nAll configured checks passed.")
     return 0
 
 

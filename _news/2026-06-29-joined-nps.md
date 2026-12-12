@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-Started as an Assistant Professor in Operations Research at the Naval Postgraduate School.
+I joined the <a href="https://nps.edu/web/or/faculty">operations research faculty</a> at the Naval Postgraduate School.

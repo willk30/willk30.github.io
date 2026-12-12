@@ -1,9 +1,11 @@
 <footer class="site-footer">
   <div class="footer-shell">
-    <span>&copy; {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }}</span>
-    <span class="sep" aria-hidden="true">/</span>
-    <span>Naval Postgraduate School</span>
-    <span class="sep" aria-hidden="true">/</span>
-    <span>Updated {{ site.time | date: '%B %Y' }}</span>
+    <a href="mailto:{{ site.email | encode_email }}">{{ site.email }}</a>
+    <nav aria-label="More links">
+      <a href="{{ '/news/' | relative_url }}">News</a>
+      <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
+    </nav>
   </div>
 </footer>

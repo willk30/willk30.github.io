@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-Won the 2026 <a href="https://www.informs.org/Recognizing-Excellence/Community-Prizes/Military-and-Security-Society/Seth-Bonder-Scholarship-for-Applied-Operations-Research-in-Military-and-Security-Applications">Seth Bonder Scholarship</a> from the INFORMS Military and Security Society.
+I received the <a href="https://connect.informs.org/discussion/2026-informs-mas-awards-announcements-1">Seth Bonder Scholarship</a> from the INFORMS Military and Security Society.

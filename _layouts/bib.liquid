@@ -1,20 +1,6 @@
 ---
 ---
 <div class="pub-row" id="{{ entry.key }}">
-  <div class="pub-venue-col">
-    {% if entry.abbr %}
-      {% assign venue = site.data.venues[entry.abbr] %}
-      {% if venue and venue.url %}
-        <a class="pub-venue" href="{{ venue.url }}">{{ entry.abbr }}</a>
-      {% else %}
-        <span class="pub-venue">{{ entry.abbr }}</span>
-      {% endif %}
-    {% endif %}
-    {% if entry.year %}
-      <span class="pub-year">{{ entry.year }}</span>
-    {% endif %}
-  </div>
-
   <div class="pub-body">
     <div class="pub-title">{{ entry.title }}</div>
 
@@ -47,31 +33,19 @@
 
     <div class="inline-links pub-links">
       {% if entry.doi %}
-        <a href="https://doi.org/{{ entry.doi }}">DOI</a>
+        <a href="https://doi.org/{{ entry.doi }}" aria-label="Journal article, {{ entry.title | escape }}">Journal article</a>
       {% endif %}
       {% if entry.html %}
-        <a href="{{ entry.html }}">HTML</a>
+        <a href="{{ entry.html }}" aria-label="Article, {{ entry.title | escape }}">Article</a>
       {% endif %}
       {% if entry.pdf %}
-        <a href="{{ entry.pdf }}">PDF</a>
-      {% endif %}
-      {% if entry.preprint %}
-        <a href="{{ entry.preprint }}">Preprint</a>
+        <a href="{{ entry.pdf }}">Dissertation (PDF)</a>
       {% endif %}
       {% if entry.data %}
-        <a href="{{ entry.data }}">Data</a>
-      {% endif %}
-      {% if entry.code %}
-        <a href="{{ entry.code }}">Code</a>
-      {% endif %}
-      {% if entry.slides %}
-        <a href="{{ entry.slides }}">Slides</a>
-      {% endif %}
-      {% if entry.poster %}
-        <a href="{{ entry.poster }}">Poster</a>
+        <a href="{{ entry.data }}" aria-label="Data and code for {{ entry.title | escape }}">Data and code</a>
       {% endif %}
       {% if entry.bibtex_show %}
-        <button type="button" class="link-btn" data-bib-toggle="bib-{{ entry.key }}" aria-expanded="false">BibTeX</button>
+        <button type="button" class="link-btn" data-bib-toggle="bib-{{ entry.key }}" aria-label="BibTeX for {{ entry.title | escape }}" aria-controls="bib-{{ entry.key }}" aria-expanded="false">BibTeX</button>
       {% endif %}
     </div>
 
@@ -79,7 +53,7 @@
       <div class="bib-panel" id="bib-{{ entry.key }}" hidden>
         <div class="bib-bar">
           <span class="bib-label">BibTeX</span>
-          <button type="button" class="copy-btn" data-bib-copy="code-{{ entry.key }}">Copy</button>
+          <button type="button" class="copy-btn" aria-live="polite" data-bib-copy="code-{{ entry.key }}">Copy</button>
         </div>
         {% capture raw_bib %}{{ entry.bibtex }}{% endcapture %}
         {% assign bib_lines = raw_bib | newline_to_br | split: '<br />' %}

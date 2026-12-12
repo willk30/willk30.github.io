@@ -2,52 +2,45 @@ nps:
   - code: OA3802
     title: Computational Methods for Data Analytics
     role: Instructor
-    terms: Fall 2026 (two resident sections); Winter, Summer 2027
+    terms: Fall 2026, with winter and summer 2027 planned
     description: >-
-      Third course in the computational methods sequence. Students pull, store, clean, and merge large datasets with
-      shell tools, regex, SQL, Git, containers, HPC and GPU clusters, web and geospatial data, and language model APIs.
-      A final project replaces the exam.
+      Students use shell scripts, SQL and Python to turn raw data into an analysis someone else can run.
+      They work with Git, containers and computing clusters, then finish with a project.
     links:
-      - name: Beyond the Stochastic Parrot (interactive guide)
+      - name: Beyond the Stochastic Parrot
         url: /materials/beyond-stochastic-parrots.html
   - code: OA4910
     title: Python Boot Camp
     role: Co-instructor
-    terms: Summer 2026 (5.5-week boot camp)
+    terms: Summer 2026
     description: >-
-      Applied Python for incoming master's students without prior coding experience, covering pandas data cleanup,
-      AI-assisted coding, introductory prediction, and automated reporting ending in a data-to-brief capstone.
+      A first programming course for incoming master's students. We start with functions and lists,
+      then use pandas to clean and analyze data.
   - code: OA3801
     title: Computational Methods for Operations Research II
     role: Guest lecturer
     terms: Summer 2026
     description: >-
-      Object-oriented Python, NumPy, pandas, data acquisition, and dashboards, plus guest lectures on coding agents
-      and campus HPC clusters.
+      I taught students how to use a coding agent and check its work.
     links:
-      - name: Agentic AI primer (slides)
+      - name: Agentic AI primer
         url: /materials/agentic-ai-primer.html
-  - code: OA4802
-    title: Case Studies in Operations Research
-    role: Co-instructor
-    terms: Spring 2027
+  - title: Case studies in operations research
+    role: Teaching support
+    terms: Spring 2027 (planned)
     description: >-
-      Capstone case studies course where student teams apply operations research methods to defense planning and
-      logistics problems.
+      Student teams apply operations research methods to defense problems.
 
 ncsu:
-  - code: ISE/OR Ph.D. Bootcamp
-    title: Introduction to Python
+  - title: Introduction to Python
     role: Invited instructor
     terms: August 2025
     description: >-
-      One-day Python workshop for incoming Industrial and Systems Engineering Ph.D. students.
+      A one-day workshop for incoming doctoral students in industrial engineering and operations research.
     links:
       - name: Course materials
         url: https://github.com/willk30/python-bootcamp-student
-  - code: College of Engineering
-    title: Navigating a Ph.D. (Smooth Sailing Series)
+  - title: Navigating a Ph.D.
     role: Panelist
     terms: 2025
-    description: >-
-      Department-nominated panelist advising new engineering Ph.D. students.
+    description: I answered new graduate students' questions as part of the College of Engineering's Smooth Sailing series.

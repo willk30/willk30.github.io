@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-Designed and taught the one-day <strong>Introduction to Python</strong> module for incoming ISE/OR Ph.D. students at NC State. <a href="https://github.com/willk30/python-bootcamp-student">Materials</a>.
+I taught a <a href="https://github.com/willk30/python-bootcamp-student">Python workshop</a> for incoming doctoral students at NC State.

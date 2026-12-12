@@ -1,0 +1,8 @@
+# Dimensions from Table 1, rotated as in Figure 1 of doi:10.1002/nav.70087.
+# Positions are top-left corners in the 700 x 350 bin. Access is at (0, 175).
+- {rank: 5, group: charcoal, w: 144, h: 341, x: 464, y: 4.5, grouped_x: 464, grouped_y: 4.5}
+- {rank: 4, group: red,      w: 96,  h: 202, x: 368, y: 74,  grouped_x: 368, grouped_y: 74}
+- {rank: 2, group: red,      w: 137, h: 312, x: 231, y: 19,  grouped_x: 131, grouped_y: 19}
+- {rank: 1, group: ivory,    w: 131, h: 258, x: 100, y: 46,  grouped_x: 0,   grouped_y: 46}
+- {rank: 3, group: red,      w: 100, h: 210, x: 0,   y: 4,   grouped_x: 268, grouped_y: 70}
+- {rank: 6, group: charcoal, w: 86,  h: 136, x: 0,   y: 214, grouped_x: 608, grouped_y: 107}

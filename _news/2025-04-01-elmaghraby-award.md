@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-Received the <strong>Salah E. Elmaghraby Distinguished Student Award</strong> from the Operations Research Program at NC State.
+I received the <a href="https://or.ncsu.edu/people/wkkirsch/">Salah E. Elmaghraby Distinguished Student Award</a> at NC State.

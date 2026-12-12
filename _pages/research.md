@@ -2,80 +2,41 @@
 layout: page
 title: Research
 permalink: /research/
-description: Spatial optimization, GPU-accelerated solvers, and weight-space analysis for open-weight models.
+description: How I model cargo access, grouping and balance, and what I'm testing with GPUs and language models.
 nav: true
 nav_order: 1
 ---
 
-Standard packing models only check whether every item fits inside a container. My work models what comes off first, which items stay together, and whether the deck stays balanced. That problem started in combat load planning and carries over to warehouse waves, humanitarian staging, and container shipping.
-
-## Dissertation work
-
-My dissertation at NC State built three linked models and solution methods across single-deck, balanced-deck, and fleet-level planning.
-
-<section class="topic-block">
-  <h3>Prioritized 2-D packing</h3>
-  <p>
-    Places high-priority cargo near the access gate and keeps related items together using a priority matrix inside 2-D orthogonal packing. Direct mixed-integer solvers bog down on realistic instances, so I solve a sliding window of small subproblems over priority-ordered subsets alongside tight lower bounds. The method beats commercial solvers and standard heuristics on both speed and layout quality.
-  </p>
-  <p class="inline-links">
-    <a href="https://doi.org/10.1002/nav.70087">Naval Research Logistics, 2026</a>
-    <a href="https://doi.org/10.5061/dryad.8pk0p2p1z">Data and code</a>
-  </p>
+<section id="packing" class="spread">
+  <h2>Packing for access</h2>
+  <div>
+    <p>When I commanded an Army company, I wanted my soldiers to be able to reach the equipment they needed first. That gets tricky when several items have to stay together.</p>
+    <p>In the <a href="{{ '/' | relative_url }}#packing-example">six-item example</a>, try switching between layouts. When we account for distance to the door alone, boxes 5 and 6 sit at opposite ends. When we also reward keeping them close, they sit side by side.</p>
+    <p>Our method rearranges a few items at a time. We tested it against 14 other methods with the same time limit per case. It matched the best score in 76 of 90 cases.</p>
+    {% include paper-links.liquid key="kirschenman2026nrl" %}
+  </div>
 </section>
-
-<section class="topic-block">
-  <h3>Combat loading with balance</h3>
-  <p>
-    Extends priority-aware packing to ship decks with fixed cargo lists, deck obstacles, separation rules, and a hard center-of-gravity limit. Comparing a full mixed-integer formulation against the sliding-window matheuristic and a balance penalty with a fast repair step gives planners workable deck layouts in minutes without breaking priority order.
-  </p>
-  <p class="inline-links">
-    <a href="https://doi.org/10.1016/j.omega.2026.103638">Omega, 2026</a>
-    <a href="https://doi.org/10.5061/dryad.vt4b8gv5z">Data and code</a>
-    <a href="https://news.ncsu.edu/2026/08/cracking-the-packing-code-new-models-incorporate-item-priority-location-and-weight-distribution/">NC State News</a>
-    <a href="https://www.eurekalert.org/news-releases/1141737">EurekAlert!</a>
-    <a href="/writing/#press-and-coverage">More coverage</a>
-  </p>
+<section class="spread">
+  <h2>Balancing a load</h2>
+  <div>
+    <p>Moving heavy cargo closer to a ramp can put too much weight on one side of a ship.</p>
+    <p>In our single-ship tests, we got the best overall results by planning for access and grouping first. If the load was out of balance, we adjusted a subset of the cargo. The process took a few minutes on average.</p>
+    {% include paper-links.liquid key="kirschenman2026omega" %}
+  </div>
 </section>
-
-<section class="topic-block">
-  <h3>Multi-vessel selection and waves</h3>
-  <p>
-    Moves from a single deck to an amphibious force by choosing which unit groups ride which vessels and which ships land in each wave. Exact decomposition stalls on nested packing subproblems, so I pair a genetic algorithm with a fast packing bound as a proxy and a wave-based crossover operator. Ramp congestion drives fleet choices, and no single ship class wins every wave.
-  </p>
-  <p class="inline-links">
-    <a href="/publications/">Dissertation, 2026</a>
-  </p>
+<section class="spread">
+  <h2>Planning across ships</h2>
+  <div>
+    <p>Which cargo goes on which ship, and when should each ship arrive? In my dissertation, I used a genetic algorithm to search for good schedules. I estimated what would fit on each ship so I could compare schedules without building a full layout for each one.</p>
+    {% include paper-links.liquid key="kirschenman2026dissertation" %}
+  </div>
 </section>
-
-## GPU optimization and local AI
-
-Alongside spatial optimization, I work on running large-scale solvers and open-weight models on campus GPU systems and local workstations.
-
-<section class="topic-block">
-  <h3>GPU-accelerated optimization on NPS clusters</h3>
-  <p>
-    Setting up reproducible solver runs, containers, and benchmark suites with NVIDIA cuOpt on NPS's Hamming cluster and DGX GB300 servers. The goal is to give faculty and thesis students a practical way to run large linear, mixed-integer, and vehicle-routing models on campus GPUs.
-  </p>
+<section class="spread">
+  <h2>Work in progress</h2>
+  <div>
+    <h3>Optimization on GPUs</h3>
+    <p>I test NVIDIA cuOpt on the Hamming and GB300 systems at the Naval Postgraduate School. I want to know which optimization problems run faster on a GPU and how much time the switch saves.</p>
+    <h3>Language models that get stuck</h3>
+    <p>Some small language models repeat the same reasoning until they run out of room to answer. I run models locally and test whether changing a few weights can break that loop without hurting answers they already get right.</p>
+  </div>
 </section>
-
-<section class="topic-block">
-  <h3>Weight-space analysis and open-weight models</h3>
-  <p>
-    Testing gradient-free, tensor-level weight edits to diagnose and fix specific failure modes in open-weight language models without retraining, such as rescuing reasoning loops on math benchmarks. In parallel, I benchmark and run local models on Apple Silicon (MLX) and multi-GPU NVIDIA GB300 servers to see what holds up offline.
-  </p>
-</section>
-
-## Methods and tools
-
-When exact evaluation gets too slow, I break big problems into smaller pieces and test fast bounds and proxy scores in controlled experiments. My optimization code runs in Julia with JuMP and Gurobi, alongside Python, PyTorch, MLX, and NVIDIA cuOpt on NPS's Hamming HPC cluster and DGX GB300 systems.
-
-## Current directions
-
-- **Nested packing:** Loading items into modules and modules into transports while preserving readiness across levels.
-- **Planner-ready tooling:** Turning packing and routing models into software operational planners can run directly.
-- **Thesis advising:** Advising NPS master's students on airborne load allocation, unmanned maritime logistics siting, naval aviation endurance supply, and military healthcare capacity.
-
-## Earlier work
-
-Before my Ph.D., I led development of VADR, an R Shiny visualization and data-collection app for Army Futures Command wargames. That work ran at MORS and won Best Presentation in the Wargaming Working Group at AORS in 2021.

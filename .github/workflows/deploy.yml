@@ -6,9 +6,6 @@ on:
   pull_request:
     branches: [master]
   workflow_dispatch:
-  schedule:
-    # Rebuild daily at 14:17 UTC to pull fresh Substack essays and dispatches
-    - cron: "17 14 * * *"
 
 permissions:
   contents: read
@@ -42,9 +39,6 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v4
-
-      - name: Sync Substack writing
-        run: python3 scripts/sync_substack.py --non-fatal
 
       - name: Install gems
         run: bundle install

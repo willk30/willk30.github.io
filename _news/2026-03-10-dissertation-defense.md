@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-Defended my dissertation, <em>A Multi-Level Prioritized Packing Framework for Spatial Optimization</em>, at NC State.
+I defended my <a href="/publications/#kirschenman2026dissertation">dissertation on prioritized packing</a> at NC State.

@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-Gave an invited seminar, "A Multi-Level Prioritized Packing Framework for Spatial Optimization," in the <a href="https://or.ncsu.edu/event/or-seminar-will-kirschenman-02-23-2026/">NC State Operations Research seminar series</a>.
+I presented my dissertation research at the <a href="https://or.ncsu.edu/event/or-seminar-will-kirschenman-02-23-2026/">NC State Operations Research seminar</a>.
