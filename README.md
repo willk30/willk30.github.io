@@ -28,8 +28,10 @@ The verifier checks local paths and anchors, public contact information, page st
 | CV | `_data/cv.yml` and the shared lists above. Keep `cv-src/Kirschenman_CV.tex` in sync. |
 | News | `_news/` |
 | Standalone guides | `materials/` |
-| Downloads with stable URLs | `files/`, `documents/`, `assets/pdf/` |
+| Downloads with stable URLs | `files/`, `assets/pdf/` |
 | Layout and controls | `assets/css/main.scss`, `assets/js/theme-init.js` and `assets/js/site.js` |
+
+Keep downloads under `/files/` or `/assets/pdf/`. GitHub Pages serves `/documents/` from a separate [repository](https://github.com/willk30/documents) with older copies.
 
 After changing the CV, use Tectonic to update both copies. Check all pages before deploying.
 

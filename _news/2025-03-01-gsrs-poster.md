@@ -4,4 +4,4 @@ inline: true
 related_posts: false
 ---
 
-I presented a <a href="/documents/Kirschenman_GSRS_Poster.pdf">poster on prioritized packing</a> at NC State's Graduate Student Research Symposium.
+I presented a <a href="/files/Kirschenman_GSRS_Poster.pdf">poster on prioritized packing</a> at NC State's Graduate Student Research Symposium.

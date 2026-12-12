@@ -121,6 +121,8 @@ def main() -> int:
             if shutil.which("pdfinfo"):
                 urls = subprocess.check_output(["pdfinfo", "-url", str(pdf)], text=True)
                 check_pii_and_emails(unquote(urls), label + " links", errors)
+                if "willk30.github.io/documents/" in unquote(urls):
+                    errors.append(f"Link to the separate /documents/ site in {label}. Use /files/ instead.")
     elif args.require_pdftotext:
         errors.append("pdftotext is required to verify PDF contact information")
     else:
@@ -218,6 +220,8 @@ def main() -> int:
 
         for attr_val in re.findall(r'(?:href|src)=["\']([^"\']+)["\']', raw, flags=re.I):
             url = urlsplit(html_lib.unescape(attr_val))
+            if url.hostname in (None, "willk30.github.io") and unquote(url.path).startswith("/documents/"):
+                errors.append(f"Link to the separate /documents/ site in {rel}. Use /files/ instead.")
             if url.scheme or url.netloc:
                 continue
             if url.path and not url.path.startswith("/"):

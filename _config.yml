@@ -61,10 +61,6 @@ defaults:
       path: "files"
     values:
       sitemap: false
-  - scope:
-      path: "documents"
-    values:
-      sitemap: false
 
 # Plugins
 plugins:
